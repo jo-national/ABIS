@@ -1,4 +1,4 @@
-Parse-rapport — genereret 2026-12-20T10:24:44+00:00
+Parse-rapport — genereret 2026-12-21T05:38:27+00:00
 Kildefil: kopi-af-abis-liste-22-27.xlsx (SHA-256 2902f261ff369939…)
 Hentet fra: https://skat.dk/media/xyjpsppz/kopi-af-abis-liste-22-27.xlsx
 
@@ -10,12 +10,13 @@ Ark '2024': 4477 datarækker læst.
 Ark '2023': 3312 datarækker læst.
 Ark '2022': 2615 datarækker læst.
 
-Fonde i alt: 6667  (med ISIN: 6629, uden ISIN: 38)
+Fonde i alt: 6784  (med ISIN: 6742, uden ISIN: 42)
+Heraf bevaret fra arkiverede filer (står ikke i den aktuelle fil): 117
 Aktuelt indkomstår (nyeste faneblad): 2027
 
 Registrerede fonde pr. indkomstår (kilde: kolonnen 'Registrerede år'):
-  2020: 1253   [intet faneblad — kun fra årskolonnen]
-  2021: 1980   [intet faneblad — kun fra årskolonnen]
+  2020: 1316   [intet faneblad — kun fra årskolonnen]
+  2021: 2097   [intet faneblad — kun fra årskolonnen]
   2022: 2618
   2023: 3313
   2024: 4474
@@ -26,7 +27,7 @@ Registrerede fonde pr. indkomstår (kilde: kolonnen 'Registrerede år'):
 Kontroller:
   Tomme rækker sprunget over: 422
   Fonde hvor fanebladets år ikke stod i 'Registrerede år': 1
-  Fonde med 2020 i årskolonnen (2020 har intet faneblad): 1253
+  Fonde med 2020 i årskolonnen (2020 har intet faneblad): 1316
   ISIN med forkert kontrolciffer (beholdt, markeret): 3 — ['DK0092841672', 'IE0007HM1170', 'XY0045066894']
   ISIN-løse fonde uden både CVR og navn (udeladt): 0
   Advarsler (rækker sprunget over):
