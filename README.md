@@ -134,6 +134,13 @@ registrator, og indsend `https://<dit-domæne>/sitemap.xml` under Sitemaps.
 
 - **Ny listeversion:** sker automatisk. Committen "Data opdateret [dato]" i
   historikken viser hvornår; `data/parse_report.txt` viser hvad der blev læst.
+- **Fonde, der forsvinder fra filen:** når Skattestyrelsen fjerner det ældste
+  faneblad, forsvinder de fonde, der kun var registreret det år. De bevares fra
+  de arkiverede filer i `data/raw/` (kun for år før den aktuelle fils ældste
+  faneblad), så deres sider ikke giver 404. Fondssiden siger, hvilken fil
+  oplysningerne stammer fra. Alle arkiverede filer udgives under `/kilde/`.
+- **Listens dato:** `fetch.py` aflæser enten "offentliggjort den ..." eller
+  "gældende pr. ..." fra skat.dk. Mangler begge, vises hentedatoen.
 - **Nyt indkomstår (typisk december):** sker også automatisk. Et nyt faneblad
   (fx "2027") bliver aktuelt år overalt. Indtil nytår viser sitet, at listen for
   det indeværende år stadig gælder (statuslinjen og en note på de fondssider,

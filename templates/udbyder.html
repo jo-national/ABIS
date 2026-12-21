@@ -29,7 +29,7 @@
  <div class="svar svar-ja">
  <p class="svar-kort svar-tal">{{ u.paa|fonde_tal }}</p>
  <p><strong>{{ u.paa|fonde_tal }} fra {{ u.navn }}</strong> står på Skats positivliste for indkomståret
- <strong>{{ aktuelt_aar }}</strong>{% if kilde.offentliggjort_tekst %} (listeversion offentliggjort den {{ kilde.offentliggjort_tekst }}){% endif %}.</p>
+ <strong>{{ aktuelt_aar }}</strong> ({{ listeversion }}).</p>
  <p>Positivlisten gælder den enkelte fond og ikke udbyderen som helhed. Slå derfor altid den konkrete
  fond op på navn eller ISIN-kode, før du handler.</p>
  {% if tidligere %}<p>{{ tidligere|length|fonde_tal }} fra {{ u.navn }} har tidligere stået på positivlisten,
@@ -39,7 +39,7 @@
  <div class="svar svar-historisk">
  <p class="svar-kort">INGEN FONDE PÅ POSITIVLISTEN FOR {{ aktuelt_aar }}</p>
  <p>Vi finder <strong>ingen fonde fra {{ u.navn }}</strong> på Skats positivliste for indkomståret
- {{ aktuelt_aar }}{% if kilde.offentliggjort_tekst %} (listeversion offentliggjort den {{ kilde.offentliggjort_tekst }}){% endif %}.</p>
+ {{ aktuelt_aar }} ({{ listeversion }}).</p>
  {% if tidligere %}<p>{{ tidligere|length|fonde_tal }} har tidligere stået på positivlisten. De står nederst på siden.</p>{% endif %}
  <p>Et investeringsselskab kommer kun på positivlisten, hvis selskabet selv eller dets forvaltningsselskab
  har meddelt Skattestyrelsen, at det er aktiebaseret. Danske udbyttebetalende investeringsforeninger skal

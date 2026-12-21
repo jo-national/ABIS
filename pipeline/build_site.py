@@ -227,6 +227,8 @@ def main() -> None:
 
     env.filters["udbyder"] = udbyder
     env.filters["fonde_tal"] = fonde_tal
+    # "2026-11-04" -> "4. november 2026"
+    env.filters["dansk_dato"] = lambda iso: dansk_dato(datetime.fromisoformat(iso).replace(tzinfo=DK))
 
     # Udbydersider ("Er Amundi på Skats positivliste?"). Én side pr. udbyder i
     # UDBYDER_REGLER. Navnet, folk søger på, kan afvige fra reglens etiket.
@@ -285,10 +287,21 @@ def main() -> None:
     # HTTP Last-Modified-header bruges bevidst IKKE, da den (serverens
     # upload-tidsstempel) rutinemæssigt afviger fra offentliggørelsesdatoen og
     # ville fremstå som en modstridende dato. Én kilde, samme dato overalt.
+    # Skattestyrelsen har skiftet mellem at oplyse en offentliggørelsesdato og
+    # en gyldighedsdato ("gældende pr. ..."). Mangler begge, ved vi kun, at
+    # listen fandtes, da vi hentede den.
     if kilde.get("offentliggjort_tekst"):
         senest_opdateret = f"den {kilde['offentliggjort_tekst']}"
+        liste_stempel = f"opdateret {kilde['offentliggjort_tekst']}"
+        listeversion = f"listeversion offentliggjort den {kilde['offentliggjort_tekst']}"
+    elif kilde.get("gaeldende_tekst"):
+        senest_opdateret = f"(gældende pr. {kilde['gaeldende_tekst']})"
+        liste_stempel = f"gældende pr. {kilde['gaeldende_tekst']}"
+        listeversion = f"listen gældende pr. {kilde['gaeldende_tekst']}"
     else:
-        senest_opdateret = "- se skat.dk"
+        senest_opdateret = f"senest den {dansk_dato(hentet_dt)}"
+        liste_stempel = f"hentet {dansk_dato(hentet_dt)}"
+        listeversion = f"listen hentet den {dansk_dato(hentet_dt)}"
 
     ctx = {
         "aktuelt_aar": aktuelt_aar,
@@ -297,7 +310,9 @@ def main() -> None:
         "hentet_dansk": dansk_dato_tid(hentet_dt),
         "senest_opdateret": senest_opdateret,
         "tekster": tekster,
-        "opdateret_dato": kilde.get("offentliggjort_tekst") or "se skat.dk",
+        "liste_stempel": liste_stempel,
+        "aeldste_ark": data.get("aeldste_faneblad"),
+        "listeversion": listeversion,
         "alle_aar": data["alle_aar"],
         "kilde": kilde,
         "antal_pr_aar": data["antal_pr_aar"],
@@ -327,7 +342,11 @@ def main() -> None:
         m = re.match(r"([a-zæøå]+)-(\d{4})", ae["forrige_fil"])
         ctx["aendring"] = {
             "nyt_indkomstaar": ae["nyt_indkomstaar"],
-            "forrige_navn": f"{m.group(1)} {m.group(2)}-listen" if m else ae["forrige_fil"],
+            # Filnavnet er ikke altid "<måned>-<år>-..." - så bruges hentedatoen.
+            "forrige_navn": (f"{m.group(1)} {m.group(2)}-listen" if m
+                             else "listen hentet " + dansk_dato(
+                                 datetime.fromisoformat(ae["forrige_dato"]).replace(tzinfo=DK))
+                             if ae.get("forrige_dato") else ae["forrige_fil"]),
             "tilfoejet": sorted(
                 ((f, fonde[f], fonde[f]["navne"][0] if fonde[f]["navne"] else f)
                  for f in ae["tilfoejet"] if f in fonde), key=lambda t: t[2].lower()),
@@ -507,10 +526,11 @@ def main() -> None:
     # Host den aktuelle kildefil, så "benytter lige nu filen X" kan være et
     # dybdelink. Vi tager den NYESTE arkiverede version af netop det filnavn,
     # sitet kører på - så linket altid matcher det viste filnavn.
-    raa_kandidater = sorted((ROOT / "data" / "raw").glob(f"*_{kilde['filnavn']}"))
-    if raa_kandidater:
-        (SITE / "kilde").mkdir(exist_ok=True)
-        shutil.copy(raa_kandidater[-1], SITE / "kilde" / kilde["filnavn"])
+    # Alle arkiverede filer udgives under deres oprindelige navn (nyeste version
+    # vinder ved navnesammenfald), så links til en tidligere fil aldrig dør.
+    (SITE / "kilde").mkdir(exist_ok=True)
+    for raa in sorted((ROOT / "data" / "raw").glob("*.xlsx")):
+        shutil.copy(raa, SITE / "kilde" / raa.name.split("_", 1)[1])
     (SITE / "CNAME").write_text("www.xn--ppositivlisten-lib.dk\n", encoding="utf-8")   
     (SITE / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8"

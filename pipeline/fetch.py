@@ -41,8 +41,15 @@ LINK_RE = re.compile(r'href="([^"]*abis[^"]*\.xlsx)"', re.IGNORECASE)
 # Offentliggørelsesdato: teksten på siden lyder fx
 # "Liste over aktiebaserede investeringsselskaber (offentliggjort den 29. juni 2026)"
 PUBLISHED_RE = re.compile(
-    r"offentliggjort\s+den\s+(\d{1,2}\.?\s*\w+\s*\d{4})", re.IGNORECASE
+    r"offentliggjort\s+(?:den\s+)?(\d{1,2}\.?\s*\w+\s*\d{4})", re.IGNORECASE
 )
+# Fra december 2026 skriver Skattestyrelsen i stedet, hvornår listen gælder fra:
+# "Liste over aktiebaserede investeringsselskaber (gældende pr. 1. januar 2027)"
+VALID_FROM_RE = re.compile(
+    r"gældende\s+pr\.\s*(\d{1,2}\.?\s*\w+\s*\d{4})", re.IGNORECASE
+)
+# Linkets egen tekst - datoen skal aflæses dér, ikke et tilfældigt sted på siden.
+LINK_TEKST_RE = re.compile(r'href="[^"]*abis[^"]*\.xlsx"[^>]*>(.*?)</a>', re.IGNORECASE | re.DOTALL)
 
 HEADERS = {"User-Agent": "aktiebaseret-dk dataopdatering (kontakt: se /om paa sitet)"}
 
@@ -73,10 +80,15 @@ def main() -> None:
 
     m = PUBLISHED_RE.search(page.text)
     published_text = m.group(1).strip() if m else None
+    lt = LINK_TEKST_RE.search(page.text)
+    m = VALID_FROM_RE.search(lt.group(1)) if lt else None
+    valid_from_text = m.group(1).strip() if m else None
     if published_text:
         print(f"Offentliggørelsesdato ifølge siden: {published_text}")
-    else:
-        print("ADVARSEL: kunne ikke aflæse offentliggørelsesdato fra sidens tekst.")
+    if valid_from_text:
+        print(f"Listen er gældende pr. (ifølge linkteksten): {valid_from_text}")
+    if not (published_text or valid_from_text):
+        print("ADVARSEL: kunne hverken aflæse offentliggørelses- eller gyldighedsdato fra siden.")
 
     try:
         resp = requests.get(file_url, headers=HEADERS, timeout=120)
@@ -111,6 +123,12 @@ def main() -> None:
         state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
 
     if state.get("sha256") == sha:
+        # Samme fil, men teksten om datoen kan være kommet til eller ændret.
+        nyt = {"published_text": published_text, "valid_from_text": valid_from_text}
+        if any(v and state.get(k) != v for k, v in nyt.items()):
+            state.update({k: v for k, v in nyt.items() if v})
+            STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("Dato-teksten for listen er opdateret i state.json.")
         print("Ingen ændring siden sidste kørsel.")
         print("changed=false")
         return
@@ -129,6 +147,7 @@ def main() -> None:
         "archived_as": archive_name,
         "sha256": sha,
         "published_text": published_text,
+        "valid_from_text": valid_from_text,
         "fetched_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "http_last_modified": resp.headers.get("Last-Modified"),
     }
