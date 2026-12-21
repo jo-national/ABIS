@@ -244,13 +244,15 @@ def versionsaendring(nu: dict, aktuelt: int, forrige_sti: Path | None) -> dict |
         return None
     forrige = læs(forrige_sti)
     if not forrige["ark_år"] or max(forrige["ark_år"]) != aktuelt:
-        return {"forrige_fil": forrige_sti.name.split("_", 1)[1], "nyt_indkomstaar": True,
+        return {"forrige_fil": forrige_sti.name.split("_", 1)[1],
+                "forrige_dato": forrige_sti.name.split("_", 1)[0], "nyt_indkomstaar": True,
                 "tilfoejet": [], "fjernet": []}
     fn, ff = nu["fonde"], forrige["fonde"]
     paa_nu = {fid for fid, e in fn.items() if aktuelt in e["aar"]}
     paa_foer = {fid for fid, e in ff.items() if aktuelt in e["aar"]}
     return {
         "forrige_fil": forrige_sti.name.split("_", 1)[1],
+        "forrige_dato": forrige_sti.name.split("_", 1)[0],
         "nyt_indkomstaar": False,
         "tilfoejet": sorted(paa_nu - paa_foer),
         # Fjernede fonde kan mangle helt i den nye fil; gem navnet herfra.
@@ -281,6 +283,32 @@ def main(verify_only: bool = False) -> None:
     uden_cvr, problemer = nu["uden_cvr"], nu["problemer"]
     rap += nu["rapport"]
 
+    # Fonde, der er gledet ud af den aktuelle fil, bevares fra de arkiverede
+    # filer. Det sker fx, når Skattestyrelsen fjerner det ældste faneblad: så
+    # forsvinder alle fonde, der kun var registreret det år, og deres sider
+    # ville give 404. Den aktuelle fil har altid sidste ord om de år, den selv
+    # dækker; fra arkivet hentes kun år, der ligger FØR dens ældste faneblad.
+    fra_arkiv = 0
+    if ark_år:
+        ældste_ark = min(ark_år)
+        for sti in sorted((q for q in RAW.glob("*.xlsx") if q.name < state["archived_as"]),
+                          reverse=True):  # nyeste først: seneste oplysninger vinder
+            try:
+                gammel = læs(sti)
+            except Exception as e:  # noqa: BLE001 - en gammel fil må aldrig stoppe opdateringen
+                rap.append(f"ADVARSEL: arkivfilen {sti.name} kunne ikke læses: {e}")
+                continue
+            for fid, e in gammel["fonde"].items():
+                if fid in fonde:
+                    continue
+                år = {y for y in e["aar"] if y < ældste_ark}
+                if not år:
+                    continue
+                fonde[fid] = {**e, "aar": år,
+                              "kun_i_arkiv": {"fil": sti.name.split("_", 1)[1],
+                                              "hentet": sti.name.split("_", 1)[0]}}
+                fra_arkiv += 1
+
     if problemer and not fonde:
         rap.append("")
         rap.append("KRITISKE PROBLEMER:")
@@ -305,6 +333,7 @@ def main(verify_only: bool = False) -> None:
     rap += [
         "",
         f"Fonde i alt: {len(fonde)}  (med ISIN: {med_isin}, uden ISIN: {uden_isin})",
+        f"Heraf bevaret fra arkiverede filer (står ikke i den aktuelle fil): {fra_arkiv}",
         f"Aktuelt indkomstår (nyeste faneblad): {aktuelt}",
         "",
         "Registrerede fonde pr. indkomstår (kilde: kolonnen 'Registrerede år'):",
@@ -375,10 +404,12 @@ def main(verify_only: bool = False) -> None:
             "filnavn": state["original_filename"],
             "sha256": state["sha256"],
             "offentliggjort_tekst": state.get("published_text"),
+            "gaeldende_tekst": state.get("valid_from_text"),
             "hentet_utc": state["fetched_at_utc"],
         },
         "seneste_indkomstaar": aktuelt,
         "alle_aar": alle_år,
+        "aeldste_faneblad": min(ark_år),
         "antal_pr_aar": {str(y): n for y, n in antal_pr_år.items()},
         "antal_uden_isin": uden_isin,
         "seneste_aendring": ændring,

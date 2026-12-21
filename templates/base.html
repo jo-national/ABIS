@@ -38,7 +38,7 @@
 <body class="{% block body_klasse %}{% endblock %}">
 <a class="spring" href="#indhold">Spring til indhold</a>
 <div class="statuslinje" role="note">
- <span>Positivlisten {{ aktuelt_aar }} · opdateret {{ opdateret_dato }}{% if overgang_aar %} · listen for {{ overgang_aar }} gælder resten af {{ overgang_aar }}{% endif %}</span>
+ <span>Positivlisten {{ aktuelt_aar }} · {{ liste_stempel }}{% if overgang_aar %} · listen for {{ overgang_aar }} gælder resten af {{ overgang_aar }}{% endif %}</span>
  <span>Tjekket på skat.dk {{ sidst_tjekket_kort }}</span>
 </div>
 {% block toptitel %}{% endblock %}

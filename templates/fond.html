@@ -45,7 +45,7 @@
  <p class="svar-kort">JA</p>
  <p><strong>{{ omtale }}</strong>{% if fond.type == "isin" %} ({{ fid }}){% endif %} er registreret på
  Skats positivliste - Skattestyrelsens liste over aktiebaserede investeringsselskaber - for indkomståret <strong>{{ aktuelt_aar }}</strong>
- {% if kilde.offentliggjort_tekst %}(listeversion offentliggjort den {{ kilde.offentliggjort_tekst }}){% endif %}.</p>
+ ({{ listeversion }}).</p>
  <p>Gevinst og tab lagerbeskattes som aktieindkomst.</p>
  </div>
  {% else %}
@@ -66,6 +66,12 @@
  {% elif overgang_aar and paa_listen_nu and overgang_aar not in fond.aar %}
  <p class="note"><strong>Bemærk:</strong> Fonden står på positivlisten fra indkomståret {{ aktuelt_aar }},
  men ikke for {{ overgang_aar }}.</p>
+ {% endif %}
+ {% if fond.kun_i_arkiv %}
+ <p class="note"><strong>Bemærk:</strong> {{ "Fonden" if fond.type == "isin" else "Selskabet" }} står ikke længere i
+ Skattestyrelsens aktuelle fil, som kun går tilbage til {{ aeldste_ark }}. Oplysningerne her stammer fra den seneste
+ fil, {{ "fonden" if fond.type == "isin" else "selskabet" }} var med i:
+ <a href="{{ base_path }}/kilde/{{ fond.kun_i_arkiv.fil }}">{{ fond.kun_i_arkiv.fil }}</a>, hentet {{ fond.kun_i_arkiv.hentet|dansk_dato }}.</p>
  {% endif %}
  {% if fond.type == "uden_isin" %}
  <p class="note"><strong>Bemærk:</strong> Skattestyrelsen oplyser ingen ISIN-kode for dette selskab
