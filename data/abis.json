@@ -1,5 +1,5 @@
 {
- "genereret_utc": "2026-12-21T12:20:42+00:00",
+ "genereret_utc": "2026-12-22T10:18:15+00:00",
  "kilde": {
   "side": "https://skat.dk/erhverv/ekapital/vaerdipapirer/beviser-og-aktier-i-investeringsforeninger-og-selskaber-ifpa",
   "fil_url": "https://skat.dk/media/xyjpsppz/kopi-af-abis-liste-22-27.xlsx",
@@ -1686,7 +1686,6 @@
    "type": "isin",
    "navne": [
     "INVESTERINGSFORENINGEN VALUEINVEST DANMARK ValueInvest Global Akkumulerende A - Investeringsforeningen ValueInvest Danmark, ValueInvest Global Akk. A",
-    "INVESTERINGSFORENINGEN VALUEINVEST DANMARK ValueInvest Global\nAkkumulerende KL - Investeringsforeningen ValueInvest Danmark, ValueInvest Global Akk. A",
     "INVESTERINGSFORENINGEN VALUEINVEST DANMARK ValueInvest Global Akkumulerende KL - Investeringsforeningen ValueInvest Danmark, ValueInvest Global Akk. A"
    ],
    "aar": [
@@ -2485,7 +2484,6 @@
    "type": "isin",
    "navne": [
     "INVESTERINGSFORENINGEN VALUEINVEST DANMARK ValueInvest Global Akkumulerende W - Investeringsforeningen ValueInvest Danmark, ValueInvest Global Akk. W",
-    "INVESTERINGSFORENINGEN VALUEINVEST DANMARK ValueInvest Global\nAkkumulerende KL - Investeringsforeningen ValueInvest Danmark, ValueInvest Global Akk. W",
     "INVESTERINGSFORENINGEN VALUEINVEST DANMARK ValueInvest Global Akkumulerende KL - Investeringsforeningen ValueInvest Danmark, ValueInvest Global Akk. W"
    ],
    "aar": [
@@ -5268,7 +5266,7 @@
    "navne": [
     "Nordea Finnish Transition Fund A Acc EUR",
     "Nordea Finnish Transition Fund A growth EUR",
-    "Nordea Finnish Stars Fund  A growth"
+    "Nordea Finnish Stars Fund A growth"
    ],
    "aar": [
     2020,
@@ -5412,7 +5410,7 @@
    "type": "isin",
    "navne": [
     "Nordea Finnish Transition Fund A distribution EUR",
-    "Nordea Finnish Stars Fund  A distribution"
+    "Nordea Finnish Stars Fund A distribution"
    ],
    "aar": [
     2020,
@@ -7048,7 +7046,7 @@
    "navne": [
     "Nordea Finnish Transition Fund C Acc EUR",
     "Nordea Finnish Transition Fund C growth EUR",
-    "Nordea Finnish Stars Fund  C growth"
+    "Nordea Finnish Stars Fund C growth"
    ],
    "aar": [
     2020,
@@ -8707,7 +8705,7 @@
    "type": "isin",
    "navne": [
     "Nordea European Sustainable Stars Fund C distr.",
-    "Nordea European Stars Fund  C distr."
+    "Nordea European Stars Fund C distr."
    ],
    "aar": [
     2021,
@@ -8747,7 +8745,7 @@
    "type": "isin",
    "navne": [
     "Nordea European Sustainable Stars Fund I distr",
-    "Nordea European Stars Fund I distr",
+    "Nordea European Stars Fund I distr",
     "Nordea European Stars Fund - Country"
    ],
    "aar": [
@@ -8769,7 +8767,7 @@
    "navne": [
     "Nordea European Sustainable Stars Fund I Acc SEK",
     "Nordea European Sustainable Stars Fund I growth SEK",
-    "Nordea European Stars Fund I growth SEK"
+    "Nordea European Stars Fund I growth SEK"
    ],
    "aar": [
     2021,
@@ -8789,7 +8787,7 @@
    "type": "isin",
    "navne": [
     "Nordea European Sustainable Stars Fund I distr SEK",
-    "Nordea European Stars Fund I distr SEK"
+    "Nordea European Stars Fund I distr SEK"
    ],
    "aar": [
     2021,
@@ -32850,7 +32848,7 @@
   "IE00BZ007W50": {
    "type": "isin",
    "navne": [
-    "Legal & General ICAV - L&G Asia Pacific ex Japan Equity Index Fund  - Z Acc EUR"
+    "Legal & General ICAV - L&G Asia Pacific ex Japan Equity Index Fund - Z Acc EUR"
    ],
    "aar": [
     2021
@@ -37724,7 +37722,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund A",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund A",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund A"
    ],
    "aar": [
@@ -37746,7 +37743,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund I",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund I",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund I"
    ],
    "aar": [
@@ -38897,7 +38893,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund A",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund A",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund A"
    ],
    "aar": [
@@ -38919,7 +38914,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund I",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund I",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund I"
    ],
    "aar": [
@@ -40905,7 +40899,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund A",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund A",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund A"
    ],
    "aar": [
@@ -40927,7 +40920,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund I",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund I",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund I"
    ],
    "aar": [
@@ -41332,7 +41324,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund J",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund J",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund J"
    ],
    "aar": [
@@ -44804,7 +44795,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund A",
-    "T. Rowe Price Funds SICAV\tEuropean Smaller Companies Equity Fund\t European Smaller Companies Equity Fund A",
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund European Smaller Companies Equity Fund A"
    ],
    "aar": [
@@ -44825,7 +44815,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund Ad",
-    "T. Rowe Price Funds SICAV\tEuropean Smaller Companies Equity Fund\t European Smaller Companies Equity Fund Ad",
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund European Smaller Companies Equity Fund Ad"
    ],
    "aar": [
@@ -44846,7 +44835,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund I",
-    "T. Rowe Price Funds SICAV\tEuropean Smaller Companies Equity Fund\t European Smaller Companies Equity Fund I",
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund European Smaller Companies Equity Fund I"
    ],
    "aar": [
@@ -44867,7 +44855,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund A",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund A",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund A"
    ],
    "aar": [
@@ -44889,7 +44876,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund I",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund I",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund I"
    ],
    "aar": [
@@ -44911,7 +44897,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund S",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund S",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund S"
    ],
    "aar": [
@@ -45803,7 +45788,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund I (GBP)",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund I (GBP)",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund I (GBP)"
    ],
    "aar": [
@@ -47545,7 +47529,7 @@
   "LU0561744862": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A5G)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A5G)"
    ],
    "aar": [
     2020,
@@ -47583,7 +47567,7 @@
   "LU0562822386": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A2)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A2)"
    ],
    "aar": [
     2020,
@@ -47766,7 +47750,7 @@
   "LU0579997130": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS D2)"
+    "BGF European Equity Income Fund- Aggregate (CLASS D2)"
    ],
    "aar": [
     2020,
@@ -48581,7 +48565,7 @@
   "LU0619515397": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A4G)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A4G)"
    ],
    "aar": [
     2020,
@@ -50341,7 +50325,7 @@
    "type": "isin",
    "navne": [
     "BGF Systematic Sustainable Global Small Cap Fund - BGF Systematic Sustainable Global SmallCap Fund Class D2 USD",
-    "BGF Systematic Global Small Cap Fund  (Class D2)"
+    "BGF Systematic Global Small Cap Fund (Class D2)"
    ],
    "aar": [
     2023,
@@ -53302,7 +53286,7 @@
   "LU0827889998": {
    "type": "isin",
    "navne": [
-    "BGF World Mining Natural Resources Fund - Aggregate (CLASS D2  HEDGED)"
+    "BGF World Mining Natural Resources Fund - Aggregate (CLASS D2 HEDGED)"
    ],
    "aar": [
     2020,
@@ -55194,7 +55178,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund Q",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund Q",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund Q"
    ],
    "aar": [
@@ -55252,7 +55235,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund Q",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund Q",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund Q"
    ],
    "aar": [
@@ -55454,7 +55436,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Q (GBP)",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund Q (GBP)",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund Q (GBP)"
    ],
    "aar": [
@@ -55605,7 +55586,7 @@
   "LU0875160912": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS D4)"
+    "BGF European Equity Income Fund- Aggregate (CLASS D4)"
    ],
    "aar": [
     2020,
@@ -55695,7 +55676,7 @@
   "LU0883524240": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS I4)"
+    "BGF European Equity Income Fund- Aggregate (CLASS I4)"
    ],
    "aar": [
     2020,
@@ -56193,7 +56174,6 @@
   "LU0912194254": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV Julius Baer Julius Baer Global Excellence Equity EUR\nCapitalisation",
     "Multicooperation SICAV Julius Baer Julius Baer Global Excellence Equity EUR Capitalisation"
    ],
    "aar": [
@@ -57471,7 +57451,7 @@
   "LU0969580488": {
    "type": "isin",
    "navne": [
-    "BGF Euro-Markets Fund - European Equity Portfolio - Aggregate (CLASS A2  HE"
+    "BGF Euro-Markets Fund - European Equity Portfolio - Aggregate (CLASS A2 HE"
    ],
    "aar": [
     2020,
@@ -58194,7 +58174,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund Id",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund Id",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund Id"
    ],
    "aar": [
@@ -59310,7 +59289,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund Q",
-    "T. Rowe Price Funds SICAV\tEuropean Smaller Companies Equity Fund\t European Smaller Companies Equity Fund Q",
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund European Smaller Companies Equity Fund Q"
    ],
    "aar": [
@@ -59367,7 +59345,7 @@
   "LU1003076772": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A5G HEDGED)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A5G HEDGED)"
    ],
    "aar": [
     2020,
@@ -59638,7 +59616,7 @@
   "LU1019632923": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A6 HEDGED)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A6 HEDGED)"
    ],
    "aar": [
     2020,
@@ -59658,7 +59636,7 @@
   "LU1019634622": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A6 HEDGED)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A6 HEDGED)"
    ],
    "aar": [
     2020,
@@ -59678,7 +59656,7 @@
   "LU1019636163": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A8 HEDGED)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A8 HEDGED)"
    ],
    "aar": [
     2020,
@@ -59853,7 +59831,7 @@
   "LU1023059493": {
    "type": "isin",
    "navne": [
-    "BGF World Mining Fund (CLASS A2  HEDGED)"
+    "BGF World Mining Fund (CLASS A2 HEDGED)"
    ],
    "aar": [
     2020,
@@ -60071,7 +60049,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund Q (GBP)",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund Q (GBP)",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund Q (GBP)"
    ],
    "aar": [
@@ -60093,7 +60070,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund Q (GBP)",
-    "T. Rowe Price Funds SICAV\tEuropean Smaller Companies Equity Fund\t European Smaller Companies Equity Fund Q (GBP)",
     "T. Rowe Price Funds SICAV European Smaller Companies Equity Fund European Smaller Companies Equity Fund Q (GBP)"
    ],
    "aar": [
@@ -60687,7 +60663,7 @@
   "LU1051768569": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A6)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A6)"
    ],
    "aar": [
     2020,
@@ -60725,7 +60701,7 @@
   "LU1051770623": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A6)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A6)"
    ],
    "aar": [
     2020,
@@ -60745,7 +60721,7 @@
   "LU1051771274": {
    "type": "isin",
    "navne": [
-    "BGF European Equity  Income Fund- Aggregate (CLASS A6)"
+    "BGF European Equity Income Fund- Aggregate (CLASS A6)"
    ],
    "aar": [
     2020,
@@ -60796,7 +60772,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund Q (GBP)",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund Q (GBP)",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund Q (GBP)"
    ],
    "aar": [
@@ -61982,7 +61957,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Q (EUR)",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund Q (EUR)",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund Q (EUR)"
    ],
    "aar": [
@@ -62025,7 +61999,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Q",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Q",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Q"
    ],
    "aar": [
@@ -62227,7 +62200,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund I10",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund I10",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund I10"
    ],
    "aar": [
@@ -62380,7 +62352,7 @@
   "LU1153584641": {
    "type": "isin",
    "navne": [
-    "BGF European Equity Income Fund - Aggregate (CLASS A2  HEDGED)"
+    "BGF European Equity Income Fund - Aggregate (CLASS A2 HEDGED)"
    ],
    "aar": [
     2020,
@@ -62546,7 +62518,7 @@
   "LU1185942403": {
    "type": "isin",
    "navne": [
-    "BGF Euro-Markets Fund - European Equity Portfolio - Aggregate (CLASS D2  HE"
+    "BGF Euro-Markets Fund - European Equity Portfolio - Aggregate (CLASS D2 HE"
    ],
    "aar": [
     2020,
@@ -63629,7 +63601,7 @@
   "LU1270847343": {
    "type": "isin",
    "navne": [
-    "BGF Euro-Markets Fund - European Equity Portfolio - Aggregate (CLASS A2  HE"
+    "BGF Euro-Markets Fund - European Equity Portfolio - Aggregate (CLASS A2 HE"
    ],
    "aar": [
     2020,
@@ -64262,7 +64234,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund In (EUR)",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund Ih (EUR)",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund Ih (EUR)"
    ],
    "aar": [
@@ -64797,7 +64768,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund I (CAD) 10",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund I (CAD) 10",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund I (CAD) 10"
    ],
    "aar": [
@@ -64959,7 +64929,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund I (EUR)",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund I (EUR)",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund I (EUR)"
    ],
    "aar": [
@@ -65389,7 +65358,7 @@
    "type": "isin",
    "navne": [
     "Amundi Core MSCI Europe - UCITS ETF DR (C)",
-    "AMUNDI INDEX MSCI EUROPE  - UCITS ETF DR (C)",
+    "AMUNDI INDEX MSCI EUROPE - UCITS ETF DR (C)",
     "Amundi Index Solution - AMUNDI INDEX MSCI EUROPE"
    ],
    "aar": [
@@ -65615,7 +65584,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund Q (EUR)",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\t US Large Cap Growth Equity Fund Q (EUR)",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund Q (EUR)"
    ],
    "aar": [
@@ -66805,7 +66773,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund I (USD)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund I (USD)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund I (USD)"
    ],
    "aar": [
@@ -67056,7 +67023,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund I10",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund I10",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund I10"
    ],
    "aar": [
@@ -68191,7 +68157,6 @@
   "LU1649332456": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tA",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD A"
    ],
    "aar": [
@@ -68212,7 +68177,6 @@
   "LU1649332530": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tCHF\tAh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation CHF Ah"
    ],
    "aar": [
@@ -68233,7 +68197,6 @@
   "LU1649332704": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tEUR\tAh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation EUR Ah"
    ],
    "aar": [
@@ -68254,7 +68217,6 @@
   "LU1649332886": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tB",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD B"
    ],
    "aar": [
@@ -68275,7 +68237,6 @@
   "LU1649332969": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tCHF\tBh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation CHF Bh"
    ],
    "aar": [
@@ -68296,7 +68257,6 @@
   "LU1649333181": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tEUR\tBh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation EUR Bh"
    ],
    "aar": [
@@ -68317,7 +68277,6 @@
   "LU1649333264": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tC",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD C"
    ],
    "aar": [
@@ -68338,7 +68297,6 @@
   "LU1649333348": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tCHF\tCh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation CHF Ch"
    ],
    "aar": [
@@ -68359,7 +68317,6 @@
   "LU1649333777": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tEUR\tCh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation EUR Ch"
    ],
    "aar": [
@@ -68380,7 +68337,6 @@
   "LU1649333934": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tK",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD K"
    ],
    "aar": [
@@ -68401,7 +68357,6 @@
   "LU1649334072": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tCHF\tKh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation CHF Kh"
    ],
    "aar": [
@@ -68422,7 +68377,6 @@
   "LU1649334239": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tEUR\tKh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation EUR Kh"
    ],
    "aar": [
@@ -68443,7 +68397,6 @@
   "LU1649334312": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tKa",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD Ka"
    ],
    "aar": [
@@ -68464,7 +68417,6 @@
   "LU1649334403": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tN",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD N"
    ],
    "aar": [
@@ -68485,7 +68437,6 @@
   "LU1649334668": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tNa",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD Na"
    ],
    "aar": [
@@ -68506,7 +68457,6 @@
   "LU1649334825": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tUSD\tZ",
     "Multicooperation SICAV - Julius Baer Equity Next Generation USD Z"
    ],
    "aar": [
@@ -69157,7 +69107,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Ah (EUR)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Ah (EUR)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Ah (EUR)"
    ],
    "aar": [
@@ -69279,7 +69228,6 @@
   "LU1687713559": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tEUR\tKa",
     "Multicooperation SICAV - Julius Baer Equity Next Generation EUR Ka"
    ],
    "aar": [
@@ -69300,7 +69248,6 @@
   "LU1687713633": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tCHF\tKa",
     "Multicooperation SICAV - Julius Baer Equity Next Generation CHF Ka"
    ],
    "aar": [
@@ -69378,7 +69325,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Qh (EUR)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Qh (EUR)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Qh (EUR)"
    ],
    "aar": [
@@ -70093,7 +70039,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund A (USD)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund A (USD)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund A (USD)"
    ],
    "aar": [
@@ -70115,7 +70060,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Q1",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Q1",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Q1"
    ],
    "aar": [
@@ -70137,7 +70081,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Q (USD) 1",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Q (USD) 1",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Q (USD) 1"
    ],
    "aar": [
@@ -70159,7 +70102,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Qd (GBP) 1",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Qd (GBP) 1",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Qd (GBP) 1"
    ],
    "aar": [
@@ -70708,7 +70650,6 @@
   "LU1728555472": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tSGD\tBh",
     "Multicooperation SICAV - Julius Baer Equity Next Generation SGD Bh"
    ],
    "aar": [
@@ -70897,7 +70838,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Asian Ex-Japan Equity Fund Q1",
-    "T. Rowe Price Funds SICAV\tAsia Ex Japan Equity Fund\t Asian Ex-Japan Equity Fund Q1",
     "T. Rowe Price Funds SICAV Asia Ex Japan Equity Fund Asian Ex-Japan Equity Fund Q1"
    ],
    "aar": [
@@ -71209,7 +71149,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund A (JPY)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund A (JPY)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund A (JPY)"
    ],
    "aar": [
@@ -71621,7 +71560,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund A (EUR)",
-    "T. Rowe Price Funds SICAV\tUS Large Cap Growth Equity Fund\tUS Large Cap Growth Equity Fund A (EUR)",
     "T. Rowe Price Funds SICAV US Large Cap Growth Equity Fund US Large Cap Growth Equity Fund A (EUR)"
    ],
    "aar": [
@@ -71728,7 +71666,7 @@
   "LU1781541682": {
    "type": "isin",
    "navne": [
-    "MULTI UNITS LUXEMBOURG - Lyxor Core MSCI Japan (DR) UCITS ETF -  Daily Hedged to GBP - Acc"
+    "MULTI UNITS LUXEMBOURG - Lyxor Core MSCI Japan (DR) UCITS ETF - Daily Hedged to GBP - Acc"
    ],
    "aar": [
     2020,
@@ -72402,7 +72340,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Qd (GBP)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Qd (GBP)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Qd (GBP)"
    ],
    "aar": [
@@ -72502,7 +72439,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Ih (EUR)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Ih (EUR)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Ih (EUR)"
    ],
    "aar": [
@@ -72994,7 +72930,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund I (JPY)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund I (JPY)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund I (JPY)"
    ],
    "aar": [
@@ -73259,7 +73194,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Qd11",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Qd11",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Qd11"
    ],
    "aar": [
@@ -75113,7 +75047,6 @@
   "LU1870219364": {
    "type": "isin",
    "navne": [
-    "Multicooperation SICAV - Julius Baer Equity Next Generation\tGBP\tKa",
     "Multicooperation SICAV - Julius Baer Equity Next Generation GBP Ka"
    ],
    "aar": [
@@ -75169,7 +75102,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Ah (USD)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Ah (USD)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Ah (USD)"
    ],
    "aar": [
@@ -75531,7 +75463,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Q",
-    "T. Rowe Price Funds SICAV\tGlobal Growth Equity Fund\t Global Growth Equity Fund Q",
     "T. Rowe Price Funds SICAV Global Growth Equity Fund Global Growth Equity Fund Q"
    ],
    "aar": [
@@ -75825,7 +75756,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Q (USD)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Q (USD)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Q (USD)"
    ],
    "aar": [
@@ -76529,7 +76459,6 @@
    "type": "isin",
    "navne": [
     "T. Rowe Price Funds SICAV Japanese Equity Fund Q10 (EUR)",
-    "T. Rowe Price Funds SICAV\tJapanese Equity Fund\t Japanese Equity Fund Q10 (EUR)",
     "T. Rowe Price Funds SICAV Japanese Equity Fund Japanese Equity Fund Q10 (EUR)"
    ],
    "aar": [
@@ -81648,7 +81577,7 @@
    "type": "isin",
    "navne": [
     "AMUNDI MSCI EUROPE ESG LEADERS SELECT - UCITS ETF DR (C)",
-    "Amundi Index Solution - AMUNDI  MSCI EUROPE ESG LEADERS SELECT"
+    "Amundi Index Solution - AMUNDI MSCI EUROPE ESG LEADERS SELECT"
    ],
    "aar": [
     2021,
@@ -86197,8 +86126,8 @@
    "type": "isin",
    "navne": [
     "Nordea 2 - BetaPlus Enhanced Global Equity Fund - AF - SEK",
-    "Nordea 1 -  Global Enhanced Equity Fund - Nordea 2 -  Global Enhanced Equity Fund - AF - SEK",
-    "Nordea 1 -  Global Enhanced Equity Fund - AF - SEK",
+    "Nordea 1 - Global Enhanced Equity Fund - Nordea 2 - Global Enhanced Equity Fund - AF - SEK",
+    "Nordea 1 - Global Enhanced Equity Fund - AF - SEK",
     "Global Enhanced Equity Fund - AF - SEK"
    ],
    "aar": [
@@ -86517,7 +86446,7 @@
   "LU2251742883": {
    "type": "isin",
    "navne": [
-    "Nordea 1 -  Global Listed Infrastructure Fund - HBI - CHF",
+    "Nordea 1 - Global Listed Infrastructure Fund - HBI - CHF",
     "Global Listed Infrastructure Fund - HBI - CHF"
    ],
    "aar": [
@@ -88402,7 +88331,7 @@
    "type": "isin",
    "navne": [
     "Nordea 2 - BetaPlus Enhanced Global Sustainable Equity Fund - X - NOK",
-    "Nordea 1 -  Global Responsible Enhanced Equity Fund - X - NOK",
+    "Nordea 1 - Global Responsible Enhanced Equity Fund - X - NOK",
     "Global Sustainable Enhanced Equity Fund - X - NOK"
    ],
    "aar": [
@@ -88442,7 +88371,7 @@
    "type": "isin",
    "navne": [
     "Nordea 1 - Global Sustainable Stars Equity Fund - X - NOK",
-    "Nordea 1 -  Global Stars Equity Fund - X - NOK",
+    "Nordea 1 - Global Stars Equity Fund - X - NOK",
     "Global Stars Equity Fund - X - NOK"
    ],
    "aar": [
@@ -88480,7 +88409,7 @@
   "LU2306576450": {
    "type": "isin",
    "navne": [
-    "Nordea 1 -  Global Climate and Environment Fund - X - NOK",
+    "Nordea 1 - Global Climate and Environment Fund - X - NOK",
     "Global Climate and Environment Fund - X - NOK"
    ],
    "aar": [
