@@ -760,3 +760,37 @@ footer a:hover { color: var(--blaek-svag); }
 .kontekst-panel-wrap{display:grid;grid-template-columns:minmax(0,1fr)}
 .kontekst-panel{grid-area:1/1;min-width:0;overflow-wrap:break-word}
 .kontekst-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+
+/* ---------- Spørgsmål og svar (forsiden) ---------- */
+.faq { margin-top: var(--afsnit); max-width: 44rem; }
+.faq h2 { margin-top: 0; }
+.faq-punkt { border-top: 1px solid var(--linje); }
+.faq-punkt summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.875rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-punkt summary::-webkit-details-marker { display: none; }
+.faq-punkt summary h3 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
+.faq-punkt summary::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pille);
+  background: var(--pastel-smoer);
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+.faq-punkt summary:hover::after { background: var(--pastel-blush); }
+.faq-punkt[open] summary::after { content: "−"; }
+.faq-svar { padding: 0 0 1rem; }
+.faq-svar p:first-child { margin-top: 0; }
+.faq-kilde { font-size: 0.875rem; color: var(--blaek-svag); }
