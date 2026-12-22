@@ -614,6 +614,10 @@ main p { margin: 0.75rem 0; text-wrap: pretty; }
 /* Udbydersidens svar: et antal, ikke et rent ja */
 .svar-ja .svar-tal { font-size: clamp(2.25rem, 8vw, 4rem); }
 .historik { max-width: 28rem; }
+.fondsprofil { margin-top: var(--afsnit); }
+.fondsprofil h2 { margin-top: 0; }
+.tickertabel { max-width: 34rem; }
+.kilde-lille { font-size: 0.8125rem; color: var(--blaek-svag); }
 
 /* ---------- Indekssider ---------- */
 .listefilter {

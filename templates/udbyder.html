@@ -81,6 +81,23 @@
  <a href="{{ base_path }}/#hvem-er-du">Se forskellen på aktiedepot, aktiesparekonto, børneopsparing og pension</a>.</p>
  </section>
 
+ {% if aldrig %}
+ <section class="udbyder-fonde">
+ <h2>Populære fonde fra {{ u.navn }}, der ikke står på listen</h2>
+ <ul class="fondsliste">
+ {% for fid, e, navn in aldrig %}
+  <li>
+    <a href="{{ base_path }}/fond/{{ fid }}/">{{ navn }}</a>
+    <span class="fondsliste-meta">
+      <span class="isin">{{ fid }}</span>
+      <span class="status-nej">ikke på positivlisten</span>
+    </span>
+  </li>
+ {% endfor %}
+ </ul>
+ </section>
+ {% endif %}
+
  {% if tidligere %}
  <section class="udbyder-fonde">
  <h2>Tidligere på positivlisten</h2>

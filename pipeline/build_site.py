@@ -86,6 +86,54 @@ def udbyder_slug(navn: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+LANDE = {"Ireland": "Irland", "Luxembourg": "Luxembourg", "Sweden": "Sverige", "Germany": "Tyskland",
+         "France": "Frankrig", "Denmark": "Danmark", "Netherlands": "Holland", "Finland": "Finland",
+         "Norway": "Norge", "Switzerland": "Schweiz", "United Kingdom": "Storbritannien"}
+MAANEDER_EN = ["January", "February", "March", "April", "May", "June", "July", "August",
+               "September", "October", "November", "December"]
+
+
+def kortnavn(navn: str) -> str:
+    """'iShares Core MSCI World UCITS ETF USD (Acc)' -> 'iShares Core MSCI World'."""
+    kort = re.split(r"\s+UCITS\b", navn, maxsplit=1)[0].strip(" -")
+    return kort or navn
+
+
+def dansk_profil(p: dict) -> dict:
+    """Fondsprofil fra justETF med danske betegnelser."""
+    start = p.get("startdato") or ""
+    m = re.match(r"(\d{1,2}) (\w+) (\d{4})", start)
+    if m and m.group(2) in MAANEDER_EN:
+        start = f"{int(m.group(1))}. {MDR[MAANEDER_EN.index(m.group(2))]} {m.group(3)}"
+    # Euro-noteringen på XETRA først: det er dén, danske investorer typisk handler.
+    p = {**p, "noteringer": sorted(p.get("noteringer", []),
+                                   key=lambda n: (n["boers"] != "XETRA", n["valuta"] != "EUR"))}
+    tickere = []
+    for n in p.get("noteringer", []):
+        if n["ticker"] not in tickere:
+            tickere.append(n["ticker"])
+    # Én række pr. børs og ticker (samme ticker i flere valutaer slås sammen).
+    noteringer: dict[tuple, list] = {}
+    for n in p.get("noteringer", []):
+        noteringer.setdefault((n["boers"], n["ticker"]), []).append(n["valuta"])
+    return {
+        **p,
+        "kortnavn": kortnavn(p["navn"]),
+        "ter_da": (p.get("ter") or "").replace(".", ",").replace("%", " %"),
+        "udbytte_da": {"Accumulating": "Akkumulerende (geninvesterer udbyttet)",
+                       "Distributing": "Udloddende (udbetaler udbytte)"}.get(p.get("udbytte"), p.get("udbytte")),
+        "udbytte_kort": {"Accumulating": "akkumulerende", "Distributing": "udloddende"}.get(p.get("udbytte"), ""),
+        "replikering_da": {"Physical": "Fysisk", "Synthetic": "Syntetisk (swap)"}.get(
+            p.get("replikering"), p.get("replikering")),
+        "hjemsted_da": LANDE.get(p.get("hjemsted"), p.get("hjemsted")),
+        "hjemsted_kode": {"Ireland": "Ireland (IE)", "Luxembourg": "Luxembourg (LU)"}.get(
+            p.get("hjemsted"), p.get("hjemsted")),
+        "startdato_da": start,
+        "tickere": tickere,
+        "noteringer_da": [{"boers": k[0], "ticker": k[1], "valuta": ", ".join(v)} for k, v in noteringer.items()],
+    }
+
+
 def dansk_liste(dele: list) -> str:
     dele = [str(d) for d in dele]
     return dele[0] if len(dele) == 1 else ", ".join(dele[:-1]) + " og " + dele[-1]
@@ -96,6 +144,9 @@ def historik_tekst(aar: list[int], aktuelt_aar: int, alle_aar: list[int], subjek
     Giver hver fondsside tekst, der er unik for netop den fond."""
     aar = sorted(aar)
     foerste_data = min(alle_aar)
+    if not aar:
+        return (f"{subjekt} har ikke stået på Skats positivliste i nogen af de indkomstår, "
+                f"hjemmesiden har data for ({foerste_data}-{aktuelt_aar}).")
     if aktuelt_aar not in aar:
         tekst = f"{subjekt} var senest registreret for indkomståret {aar[-1]}"
         if len(aar) > 1:
@@ -126,6 +177,18 @@ def main() -> None:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     fonde: dict = data["fonde"]
     aktuelt_aar: int = data["seneste_indkomstaar"]
+
+    # Fondsprofiler (ticker, omkostninger, indeks) for de populære fonde,
+    # hentet med hent_fondsprofiler.py. Populære fonde, som Skattestyrelsen
+    # ikke har på listen (fx Vanguard), får en side med et "Nej"-svar.
+    prof_fil = ROOT / "data" / "fondsprofiler.json"
+    profiler = ({k: dansk_profil(v) for k, v in json.loads(prof_fil.read_text(encoding="utf-8")).items()}
+                if prof_fil.exists() else {})
+    for isin, p in profiler.items():
+        if isin not in fonde:
+            fonde[isin] = {"type": "isin", "navne": [p["navn"]], "aar": [], "lei": None, "cvr": None,
+                           "hjemsted": p.get("hjemsted_kode"), "kontrolciffer_fejl": False,
+                           "ikke_i_fil": True}
 
     def tusind(n):
         """Dansk tusindtalsseparering: 5303 -> 5.303"""
@@ -369,8 +432,9 @@ def main() -> None:
     urls: list[tuple[str, str]] = [("/", "1.0")]
     # Udvalg af kendte ETF'er på forsiden (redigeres i data/tekster.yml).
     # ISIN-koder, der ikke findes i data, springes stille over.
-    kendte_fonde = [(i, fonde[i], fonde[i]["navne"][0] if fonde[i]["navne"] else i)
-                    for i in tekster.get("forside_kendte_fonde") or [] if i in fonde]
+    kendte_fonde = [(i, fonde[i], fonde[i]["navne"][0] if fonde[i]["navne"] else i, profiler.get(i))
+                    for i in (tekster.get("populaere_fonde") or tekster.get("forside_kendte_fonde") or [])
+                    if i in fonde]
     (SITE / "index.html").write_text(
         env.get_template("index.html").render(kendte_fonde=kendte_fonde, **ctx), encoding="utf-8"
     )
@@ -429,7 +493,8 @@ def main() -> None:
                             historik=historik_tekst(e["aar"], aktuelt_aar, data["alle_aar"],
                                                     "Fonden" if e["type"] == "isin" else "Selskabet"),
                             relaterede_overskrift=rel_overskrift, relaterede=rel,
-                            udbyder_side=udbyder_af.get(udbyder(navn)), **ctx),
+                            udbyder_side=udbyder_af.get(udbyder(navn)),
+                            profil=profiler.get(fid), **ctx),
             encoding="utf-8",
         )
         # Fonde der er på listen i år prioriteres over historiske/udgåede.
@@ -457,7 +522,9 @@ def main() -> None:
             tpl_udb.render(
                 u=u,
                 paa_listen=[(f, fonde[f], navn_af[f]) for f in fids if aktuelt_aar in fonde[f]["aar"]],
-                tidligere=[(f, fonde[f], navn_af[f]) for f in fids if aktuelt_aar not in fonde[f]["aar"]],
+                tidligere=[(f, fonde[f], navn_af[f]) for f in fids
+                           if fonde[f]["aar"] and aktuelt_aar not in fonde[f]["aar"]],
+                aldrig=[(f, fonde[f], navn_af[f]) for f in fids if fonde[f].get("ikke_i_fil")],
                 **ctx),
             encoding="utf-8",
         )
@@ -497,7 +564,8 @@ def main() -> None:
     # Søgeindeks: [id, primærnavn, på-listen-nu, [øvrige navne]]
     indeks = [
         [fid, (e["navne"][0] if e["navne"] else fid),
-         1 if aktuelt_aar in e["aar"] else 0, e["navne"][1:]]
+         1 if aktuelt_aar in e["aar"] else 0,
+         e["navne"][1:] + (profiler[fid]["tickere"] if fid in profiler else [])]
         for fid, e in fonde.items()
     ]
     (SITE / "sogeindeks.json").write_text(

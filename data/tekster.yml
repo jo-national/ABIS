@@ -25,24 +25,42 @@ forside_hero_linje2: "Søg på navnet eller ISIN-koden, så fortæller vi dig al
 forside_kontekst_overskrift: "Hvad skal du bruge positivlisten til?"
 forside_kontekst_intro: "Positivlisten skal bruges forskelligt, alt efter hvordan du investerer. Vælg den kontotype du investerer på og se, hvad du skal lede efter."
 
-# Kendte ETF'er nederst på forsiden. Én ISIN-kode pr. linje med "- " foran.
-# En kode, der ikke findes på positivlisten, springes automatisk over.
-# Udvalget er redaktionelt (kendte, brede ETF'er) - ikke en anbefaling.
-forside_kendte_overskrift: "Kendte ETF'er på positivlisten"
-forside_kendte_intro: "Et udvalg af kendte, brede ETF'er, som mange slår op. Udvalget er ikke en anbefaling - søg på din egen fond ovenfor."
-forside_kendte_fonde:
+forside_kendte_overskrift: "Populære ETF'er: står de på positivlisten?"
+forside_kendte_intro: "Et udvalg af ETF'er, som mange danske investorer ejer, med ISIN og ticker. Udvalget er ikke en anbefaling - søg på din egen fond ovenfor."
+# Populære fonde: får tickerkoder, omkostninger og indeks på deres fondsside
+# (hentes med pipeline/hent_fondsprofiler.py) og vises på forsiden.
+# Fonde, der IKKE står på positivlisten, får også en side ("Nej"-svar).
+# Én ISIN-kode pr. linje. Kør hent_fondsprofiler.py, når listen ændres.
+populaere_fonde:
   - IE00B4L5Y983
-  - IE00BFY0GT14
-  - IE00BJ0KDQ92
-  - IE000BI8OT95
-  - IE00097WZHZ9
-  - IE00B6R52259
   - IE00B5BMR087
-  - IE00B53SZB19
+  - IE0003XJA0J9
+  - IE00B3WJKG14
+  - IE00B6R52259
   - IE00BKM4GZ66
   - IE00B4K48X80
-  - IE00BMC38736
+  - IE000BI8OT95
   - IE00B1XNHC34
+  - SE0011452127
+  - IE00BYZK4552
+  - IE000YYE6WK5
+  - IE0031442068
+  - IE000I8KRLL9
+  - LU0380865021
+  - LU0908500753
+  - IE00BG0J4C88
+  - IE00BK5BQT80
+  - IE00BMC38736
+  - IE0002Y8CX98
+  - IE00B6R52036
+  - IE00BF4RFH31
+  - LU1829221024
+  - IE00BGV5VN51
+  - IE00B3YLTY66
+  - IE00B53SZB19
+  - IE000M7V94E1
+  - IE00BYX2JD69
+  - IE00BFMXXD54
 
 # Populære udbydere nederst på forsiden. Skriv navnet præcis som i
 # UDBYDER_REGLER i pipeline/build_site.py. Ukendte navne springes over.

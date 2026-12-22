@@ -63,7 +63,7 @@ FORVENTEDE = {
 def tekst(v) -> str | None:
     if v is None:
         return None
-    s = str(v).strip()
+    s = re.sub(r"\s+", " ", str(v)).strip()  # tabulatorer og linjeskift i cellerne
     if s in ("", "[tom]"):
         return None
     # Normalisering: erstat alle former for tankestreg med almindelig bindestreg.
