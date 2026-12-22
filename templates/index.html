@@ -122,11 +122,11 @@
  <h2>{{ tekster.forside_kendte_overskrift }}</h2>
  <p>{{ tekster.forside_kendte_intro }}</p>
  <ul class="fondsliste">
- {% for fid, e, navn in kendte_fonde %}
+ {% for fid, e, navn, p in kendte_fonde %}
   <li>
-    <a href="{{ base_path }}/fond/{{ fid }}/">{{ navn }}</a>
+    <a href="{{ base_path }}/fond/{{ fid }}/">{{ p.kortnavn if p else navn }}</a>
     <span class="fondsliste-meta">
-      <span class="isin">{{ fid }}</span>
+      <span class="isin">{{ fid }}{% if p %} · {{ p.tickere[0] }}{% endif %}</span>
       {% if aktuelt_aar in e.aar %}<span class="status-ja">på positivlisten</span>{% else %}<span class="status-nej">ikke på positivlisten</span>{% endif %}
     </span>
   </li>

@@ -1,0 +1,1394 @@
+{
+ "IE00B4L5Y983": {
+  "navn": "iShares Core MSCI World UCITS ETF USD (Acc)",
+  "indeks": "MSCI World",
+  "ter": "0.20%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "25 September 2009",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "EUNL"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "SWDA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "IWDA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "SWDA"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "IWDA"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "SWDA"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "SWDA"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "EUNL"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "EUNL"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B4L5Y983",
+  "hentet": "2026-12-22"
+ },
+ "IE00B5BMR087": {
+  "navn": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+  "indeks": "S&P 500®",
+  "ter": "0.07%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "19 May 2010",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "SXR8"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "CSP1"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "CSPX"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "CSPX"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "CSSPX"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "CSSPX"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "SXR8"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "SXR8"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B5BMR087",
+  "hentet": "2026-12-22"
+ },
+ "IE0003XJA0J9": {
+  "navn": "Amundi Prime All Country World UCITS ETF Acc",
+  "indeks": "Solactive GBS Global Markets Large & Mid Cap",
+  "ter": "0.07%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "5 June 2024",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "USD",
+    "ticker": "WEBQ"
+   },
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "WEBN"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "WEBN"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "WEBN"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE0003XJA0J9",
+  "hentet": "2026-12-22"
+ },
+ "IE00B3WJKG14": {
+  "navn": "iShares S&P 500 Information Technology Sector UCITS ETF USD (Acc)",
+  "indeks": "S&P 500 Capped 35/20 Information Technology",
+  "ter": "0.15%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "20 November 2015",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "QDVE"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "IITU"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "IUIT"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "IUIT"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "QDVE"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "QDVE"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B3WJKG14",
+  "hentet": "2026-12-22"
+ },
+ "IE00B6R52259": {
+  "navn": "iShares MSCI All Country World UCITS ETF USD (Acc)",
+  "indeks": "(ACWI) tracks large- and mid-cap stocks from 23 developed and 24 emerging markets worldwide. The ETF's TER (total expense ratio) amounts to 0.20% p.a. . The iShares MSCI All Country World UCITS ETF USD (Acc) is the largest ETF that tracks the MSCI All Country World (ACWI) index. The ETF replicates the performance of the underlying index by sampling technique (buying a selection of the most relevant index constituents). The dividends in the ETF are accumulated and reinvested in the ETF. The iShares MSCI All Country World UCITS ETF USD (Acc) is a very large ETF with 32,856m Euro assets under management . The ETF was launched on 21 October 2011 and is domiciled in Ireland . Show more Show less MSCI All Country World (ACWI) (17) Equity (3019) World (1035) Chart Basics Data Investment approach Long-only Index MSCI All Country World (ACWI)",
+  "ter": "0.20%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "21 October 2011",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "IUSQ"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "SSAC"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "ISAC"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "SSAC"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "SSAC"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "SSAC"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "ISAC"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "IUSQ"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IUSQ"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B6R52259",
+  "hentet": "2026-12-22"
+ },
+ "IE00BKM4GZ66": {
+  "navn": "iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc)",
+  "indeks": "MSCI Emerging Markets Investable Market (IMI)",
+  "ter": "0.18%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "30 May 2014",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "IS3N"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "EMIM"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "EIMI"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "EMIM"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "EIMI"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "EIMI"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "IS3N"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IS3N"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKM4GZ66",
+  "hentet": "2026-12-22"
+ },
+ "IE00B4K48X80": {
+  "navn": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
+  "indeks": "MSCI Europe",
+  "ter": "0.12%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "EUR",
+  "startdato": "25 September 2009",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "EUNK"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "SMEA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IMEA"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "IMAE"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "IMEA"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "SMEA"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "EUNK"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "EUNK"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B4K48X80",
+  "hentet": "2026-12-22"
+ },
+ "IE000BI8OT95": {
+  "navn": "Amundi Core MSCI World UCITS ETF Acc",
+  "indeks": "MSCI World",
+  "ter": "0.12%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "17 January 2024",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "MWRE"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "MWRU"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "MWRL"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "MWRD"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "MWRD"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "MWRD"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "MWRE"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE000BI8OT95",
+  "hentet": "2026-12-22"
+ },
+ "IE00B1XNHC34": {
+  "navn": "iShares Global Clean Energy Transition UCITS ETF USD (Dist)",
+  "indeks": "S&P Global Clean Energy Transition",
+  "ter": "0.65%",
+  "udbytte": "Distributing",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "6 July 2007",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "IQQH"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "INRG"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "INRG"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "INRG"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "INRG"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "IQQH"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IQQH"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B1XNHC34",
+  "hentet": "2026-12-22"
+ },
+ "IE00BYZK4552": {
+  "navn": "iShares Automation & Robotics UCITS ETF",
+  "indeks": "iSTOXX® FactSet Automation & Robotics",
+  "ter": "0.40%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "8 September 2016",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "2B76"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "RBTX"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "RBOT"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "RBOE"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "RBOT"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "RBOT"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "2B76"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "2B76"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYZK4552",
+  "hentet": "2026-12-22"
+ },
+ "IE000YYE6WK5": {
+  "navn": "VanEck Defense UCITS ETF A",
+  "indeks": "MarketVector Global Defense Industry",
+  "ter": "0.55%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "31 March 2023",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "DFEN"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "DFNS"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "DFNG"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "DFNS"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "DFNS"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "DFNS"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "DFEN"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE000YYE6WK5",
+  "hentet": "2026-12-22"
+ },
+ "IE0031442068": {
+  "navn": "iShares Core S&P 500 UCITS ETF USD (Dist)",
+  "indeks": "S&P 500®",
+  "ter": "0.07%",
+  "udbytte": "Distributing",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "15 March 2002",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "IUSA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "IUSA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "IDUS"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "IUSA"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "IUSA"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "IUSA"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "IUSA"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IUSA"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE0031442068",
+  "hentet": "2026-12-22"
+ },
+ "IE000I8KRLL9": {
+  "navn": "iShares MSCI Global Semiconductors UCITS ETF USD (Acc)",
+  "indeks": "MSCI ACWI IMI Semiconductors & Semiconductor Equipment ESG Screened Select Capped",
+  "ter": "0.35%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "3 August 2021",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "SEC0"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "SEMI"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "USD",
+    "ticker": "SEMI"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "SEMI"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "SEME"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "SEME"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "SEC0"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE000I8KRLL9",
+  "hentet": "2026-12-22"
+ },
+ "LU0380865021": {
+  "navn": "Xtrackers EURO STOXX 50 UCITS ETF 1C",
+  "indeks": "EURO STOXX® 50",
+  "ter": "0.09%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Luxembourg",
+  "valuta": "EUR",
+  "startdato": "29 August 2008",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "XESC"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "XESC"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "XESC"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "XESC"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "XESC"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "DXET"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=LU0380865021",
+  "hentet": "2026-12-22"
+ },
+ "LU0908500753": {
+  "navn": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+  "indeks": "STOXX® Europe 600",
+  "ter": "0.07%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Luxembourg",
+  "valuta": "EUR",
+  "startdato": "3 April 2013",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "LYP6"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "MEUD"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "MEUS"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "MEUD"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "MEUD"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "MEUD"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "LYP6"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "LYP6"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=LU0908500753",
+  "hentet": "2026-12-22"
+ },
+ "IE00BG0J4C88": {
+  "navn": "iShares Digital Security UCITS ETF USD (Acc)",
+  "indeks": "STOXX® Global Digital Security",
+  "ter": "0.40%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "7 September 2018",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "L0CK"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "LOCK"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "LOCK"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "LOCK"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "LOCK"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "L0CK"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "L0CK"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BG0J4C88",
+  "hentet": "2026-12-22"
+ },
+ "IE00BK5BQT80": {
+  "navn": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating",
+  "indeks": "FTSE All-World",
+  "ter": "0.14%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "23 July 2019",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "VWCE"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "VWRA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "VWRP"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "VWCE"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "VWRA"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "VWCE"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "VWCE"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "VWCE"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80",
+  "hentet": "2026-12-22"
+ },
+ "IE00BMC38736": {
+  "navn": "VanEck Semiconductor UCITS ETF",
+  "indeks": "MarketVector US Listed Semiconductor 10% Capped Screened",
+  "ter": "0.35%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "1 December 2020",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "VVSM"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "SMH"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "SMGB"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "SMHV"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "SMH"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "SMH"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "VVSM"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BMC38736",
+  "hentet": "2026-12-22"
+ },
+ "IE0002Y8CX98": {
+  "navn": "WisdomTree Europe Defence UCITS ETF EUR Unhedged Acc",
+  "indeks": "WisdomTree Europe Defence UCITS",
+  "ter": "0.40%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "EUR",
+  "startdato": "4 March 2025",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "EUDF"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "WDEP"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "EUDF"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "WDEF"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "WDEF"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "WDEF"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "WDEF"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "EUDF"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE0002Y8CX98",
+  "hentet": "2026-12-22"
+ },
+ "IE00B6R52036": {
+  "navn": "iShares Gold Producers UCITS ETF",
+  "indeks": "S&P Commodity Producers Gold",
+  "ter": "0.55%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "16 September 2011",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "IS0E"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "SPGP"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "IAUP"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "ISOE"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "IAUP"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "IS0E"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IS0E"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B6R52036",
+  "hentet": "2026-12-22"
+ },
+ "IE00BF4RFH31": {
+  "navn": "iShares MSCI World Small Cap UCITS ETF",
+  "indeks": "MSCI World Small Cap",
+  "ter": "0.35%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "27 March 2018",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "IUSN"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "WSML"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "WLDS"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "IUSN"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "IUSN"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BF4RFH31",
+  "hentet": "2026-12-22"
+ },
+ "LU1829221024": {
+  "navn": "Amundi Core Nasdaq-100 Swap UCITS ETF Acc",
+  "indeks": "Nasdaq 100®",
+  "ter": "0.22%",
+  "udbytte": "Accumulating",
+  "replikering": "Synthetic",
+  "hjemsted": "Luxembourg",
+  "valuta": "USD",
+  "startdato": "7 September 2001",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "USD",
+    "ticker": "LYMS"
+   },
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "LYMS"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "NASL"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "NASD"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "UST"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "UST"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "LYMS"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "LYMS"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=LU1829221024",
+  "hentet": "2026-12-22"
+ },
+ "IE00BGV5VN51": {
+  "navn": "Xtrackers Artificial Intelligence & Big Data UCITS ETF 1C",
+  "indeks": "Nasdaq Global Artificial Intelligence and Big Data",
+  "ter": "0.35%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "29 January 2019",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "XAIX"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "XAID"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "XAIX"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "XAIX"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "XAIX"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "XAIX"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "XAIX"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BGV5VN51",
+  "hentet": "2026-12-22"
+ },
+ "IE00B3YLTY66": {
+  "navn": "State Street SPDR MSCI All Country World Investable Market UCITS ETF USD Unhedged (Acc)",
+  "indeks": "(ACWI IMI) tracks stocks from 23 developed and 24 emerging markets worldwide. It covers securities across large, mid and small cap size segments. The ETF's TER (total expense ratio) amounts to 0.17% p.a. . The State Street SPDR MSCI All Country World Investable Market UCITS ETF USD Unhedged (Acc) is the largest ETF that tracks the MSCI All Country World Investable Market (ACWI IMI) index. The ETF replicates the performance of the underlying index by sampling technique (buying a selection of the most relevant index constituents). The dividends in the ETF are accumulated and reinvested in the ETF. The State Street SPDR MSCI All Country World Investable Market UCITS ETF USD Unhedged (Acc) is a very large ETF with 9,470m Euro assets under management . The ETF was launched on 13 May 2011 and is domiciled in Ireland . Show more Show less MSCI All Country World Investable Market (ACWI IMI) (6) Equity (3019) World (1035) Chart Basics Data Investment approach Long-only Index MSCI All Country World Investable Market (ACWI IMI)",
+  "ter": "0.17%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "13 May 2011",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "SPYI"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "IMID"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "IMID"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "IMIE"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "IMIE"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "SPYI"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "SPYI"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B3YLTY66",
+  "hentet": "2026-12-22"
+ },
+ "IE00B53SZB19": {
+  "navn": "iShares Nasdaq 100 UCITS ETF (Acc)",
+  "indeks": "Nasdaq 100®",
+  "ter": "0.30%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "26 January 2010",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "SXRV"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBX",
+    "ticker": "CNX1"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "CNDX"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "CNDX"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "USD",
+    "ticker": "CSNDX"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "CSNDX"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "SXRV"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "SXRV"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00B53SZB19",
+  "hentet": "2026-12-22"
+ },
+ "IE000M7V94E1": {
+  "navn": "VanEck Uranium and Nuclear Technologies UCITS ETF A",
+  "indeks": "MarketVector Global Uranium and Nuclear Energy Infrastructure",
+  "ter": "0.55%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "3 February 2023",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "NUKL"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "NUCL"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "NUCG"
+   },
+   {
+    "boers": "SIX Swiss Exchange",
+    "valuta": "CHF",
+    "ticker": "NUCL"
+   },
+   {
+    "boers": "Euronext Paris",
+    "valuta": "EUR",
+    "ticker": "NUCL"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "NUCL"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "NUKL"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE000M7V94E1",
+  "hentet": "2026-12-22"
+ },
+ "IE00BYX2JD69": {
+  "navn": "iShares MSCI World SRI UCITS ETF EUR (Acc)",
+  "indeks": "MSCI World SRI Select Reduced Fossil Fuels",
+  "ter": "0.20%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "EUR",
+  "startdato": "12 October 2017",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "2B7K"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "SUSW"
+   },
+   {
+    "boers": "Euronext Amsterdam",
+    "valuta": "EUR",
+    "ticker": "SUSW"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "SUSW"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "2B7K"
+   },
+   {
+    "boers": "Stuttgart Stock Exchange",
+    "valuta": "EUR",
+    "ticker": "2B7K"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYX2JD69",
+  "hentet": "2026-12-22"
+ },
+ "IE00BFMXXD54": {
+  "navn": "Vanguard S&P 500 UCITS ETF (USD) Accumulating",
+  "indeks": "S&P 500®",
+  "ter": "0.07%",
+  "udbytte": "Accumulating",
+  "replikering": "Physical",
+  "hjemsted": "Ireland",
+  "valuta": "USD",
+  "startdato": "14 May 2019",
+  "noteringer": [
+   {
+    "boers": "XETRA",
+    "valuta": "EUR",
+    "ticker": "VUAA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "USD",
+    "ticker": "VUAA"
+   },
+   {
+    "boers": "London Stock Exchange",
+    "valuta": "GBP",
+    "ticker": "VUAG"
+   },
+   {
+    "boers": "Borsa Italiana",
+    "valuta": "EUR",
+    "ticker": "VUAA"
+   },
+   {
+    "boers": "gettex",
+    "valuta": "EUR",
+    "ticker": "VUAA"
+   }
+  ],
+  "kilde": "https://www.justetf.com/en/etf-profile.html?isin=IE00BFMXXD54",
+  "hentet": "2026-12-22"
+ }
+}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}{% if fond.type == "isin" %}{{ navn|titelnavn(34) }} ({{ fid }}){% elif fond.cvr %}{{ navn|titelnavn(30) }} (CVR {{ fond.cvr }}){% else %}{{ navn|titelnavn(46) }}{% endif %} på Skats positivliste?{% endblock %}
-{% block description %}{{ "Ja" if paa_listen_nu else "Nej" }}, {{ navn }}{% if fond.type == "isin" %} ({{ fid }}){% elif fond.cvr %} (CVR {{ fond.cvr }}){% endif %} står{% if not paa_listen_nu %} ikke{% endif %} på Skats positivliste for {{ aktuelt_aar }} - Skattestyrelsens liste over aktiebaserede investeringsselskaber (ABIS-listen). Se hvad det betyder for aktiesparekonto, børnedepot og frit depot.{% endblock %}
+{% block title %}{% if profil %}{{ profil.kortnavn|titelnavn(30) }} ({{ profil.tickere[0] }}) - {{ fid }}{% elif fond.type == "isin" %}{{ navn|titelnavn(34) }} ({{ fid }}){% elif fond.cvr %}{{ navn|titelnavn(30) }} (CVR {{ fond.cvr }}){% else %}{{ navn|titelnavn(46) }}{% endif %} på Skats positivliste?{% endblock %}
+{% block description %}{% if profil %}{{ "Ja" if paa_listen_nu else "Nej" }}, {{ navn }} ({{ fid }}, ticker {{ profil.tickere[:3]|join(", ") }}) står{% if not paa_listen_nu %} ikke{% endif %} på Skats positivliste for {{ aktuelt_aar }}. Løbende omkostninger {{ profil.ter_da }} om året, {{ profil.udbytte_kort }}. Se hvad det betyder for aktiesparekonto og frit depot.{% else %}{{ "Ja" if paa_listen_nu else "Nej" }}, {{ navn }}{% if fond.type == "isin" %} ({{ fid }}){% elif fond.cvr %} (CVR {{ fond.cvr }}){% endif %} står{% if not paa_listen_nu %} ikke{% endif %} på Skats positivliste for {{ aktuelt_aar }} - Skattestyrelsens liste over aktiebaserede investeringsselskaber (ABIS-listen). Se hvad det betyder for aktiesparekonto, børnedepot og frit depot.{% endif %}{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ base_url }}/fond/{{ fid }}/">{% endblock %}
 {% block og_sti %}/fond/{{ fid }}/{% endblock %}
 {% block head %}
@@ -8,8 +8,8 @@
 {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Er {{ navn }} aktiebaseret?",
- "about": {"@type": "InvestmentFund", "name": {{ navn|tojson }}{% if fond.type == "isin" %}, "identifier": "{{ fid }}"{% endif %}},
+ "name": {{ ("Er " ~ navn ~ " aktiebaseret?")|tojson }},
+ "about": {"@type": "InvestmentFund", "name": {{ navn|tojson }}{% if fond.type == "isin" %}, "identifier": "{{ fid }}"{% endif %}{% if profil %}, "alternateName": {{ ([profil.kortnavn] + profil.tickere)|tojson }}{% endif %}},
  "dateModified": "{{ kilde.hentet_utc[:10] }}",
  "isBasedOn": "{{ kilde.side }}"
 }
@@ -37,6 +37,7 @@
  {% if fond.type == "isin" %}<span>ISIN <span class="isin-vaerdi">{{ fid }}</span></span>
  <button type="button" class="kopier" data-kopier="{{ fid }}">Kopiér</button>
  {% elif fond.cvr %}<span>CVR {{ fond.cvr }}</span>{% endif %}
+ {% if profil %}<span>Ticker {{ profil.tickere[:4]|join(" · ") }}</span>{% endif %}
  {% if fond.hjemsted %}<span>{{ fond.hjemsted }}</span>{% endif %}
  </p>
 
@@ -51,11 +52,19 @@
  {% else %}
  <div class="svar svar-historisk">
  <p class="svar-kort">IKKE PÅ POSITIVLISTEN FOR {{ aktuelt_aar }}</p>
+ {% if fond.ikke_i_fil %}
+ <p><strong>{{ omtale }}</strong> ({{ fid }}) står ikke på Skats positivliste for {{ aktuelt_aar }} og har ikke
+ stået der i nogen af de indkomstår, hjemmesiden har data for.</p>
+ <p>Er fonden et investeringsselskab, beskattes afkastet derfor som kapitalindkomst, og den kan ikke ligge på en
+ aktiesparekonto. En fond kommer kun på listen, hvis den selv eller dens forvaltningsselskab giver Skattestyrelsen
+ besked. <a href="{{ base_path }}/metode.html#{{ "vanguard" if "Vanguard" in navn else "daekker-ikke" }}">Læs mere</a>.</p>
+ {% else %}
  <p><strong>{{ omtale }}</strong>{% if fond.type == "isin" %} ({{ fid }}){% endif %} var registreret på Skats positivliste for
  {{ fond.aar | join(", ") }}, men er ikke registreret for {{ aktuelt_aar }}.</p>
  <p>Er selskabet fortsat et investeringsselskab uden at være aktiebaseret, beskattes afkastet som
  kapitalindkomst. Fraværet kan også skyldes, at selskabet er ophørt, omdannet eller overgået til andre
  regler - verificér hos Skattestyrelsen, før du disponerer.</p>
+  {% endif %}
  </div>
  {% endif %}
 
@@ -220,6 +229,33 @@
  </dl>
  </section>
  </div>
+
+ {% if profil %}
+ <section class="fondsprofil">
+ <h2>Fakta om {{ profil.kortnavn }}</h2>
+ <dl class="stamdata">
+ <dt>Indeks</dt><dd>{{ profil.indeks }}</dd>
+ <dt>Løbende omkostninger (TER)</dt><dd>{{ profil.ter_da }} om året</dd>
+ <dt>Udbyttepolitik</dt><dd>{{ profil.udbytte_da }}</dd>
+ <dt>Replikering</dt><dd>{{ profil.replikering_da }}</dd>
+ <dt>Hjemsted</dt><dd>{{ profil.hjemsted_da }}</dd>
+ <dt>Fondsvaluta</dt><dd>{{ profil.valuta }}</dd>
+ {% if profil.startdato_da %}<dt>Startdato</dt><dd>{{ profil.startdato_da }}</dd>{% endif %}
+ </dl>
+ {% if profil.noteringer_da %}
+ <h3>Tickerkoder pr. børs</h3>
+ <table class="aarstabel tickertabel">
+ <thead><tr><th scope="col">Børs</th><th scope="col">Ticker</th><th scope="col">Handelsvaluta</th></tr></thead>
+ <tbody>
+ {% for n in profil.noteringer_da %}<tr><td>{{ n.boers }}</td><td>{{ n.ticker }}</td><td>{{ n.valuta }}</td></tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ {% endif %}
+ <p class="kilde-lille">Kilde: <a href="{{ profil.kilde }}" rel="noopener">justETF</a>, hentet {{ profil.hentet|dansk_dato }}.
+ Disse oplysninger stammer ikke fra Skattestyrelsen. Tjek altid fondens faktaark hos udbyderen.</p>
+ </section>
+ {% endif %}
 
  <section class="soeg-igen">
  <h2>Slå en anden fond op</h2>

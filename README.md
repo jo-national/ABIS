@@ -141,6 +141,12 @@ registrator, og indsend `https://<dit-domæne>/sitemap.xml` under Sitemaps.
   oplysningerne stammer fra. Alle arkiverede filer udgives under `/kilde/`.
 - **Listens dato:** `fetch.py` aflæser enten "offentliggjort den ..." eller
   "gældende pr. ..." fra skat.dk. Mangler begge, vises hentedatoen.
+- **Populære fonde (tickere, omkostninger, indeks):** listen står i
+  `data/tekster.yml` (`populaere_fonde`). Profilerne hentes fra justETF med
+  `python pipeline/hent_fondsprofiler.py` og gemmes i `data/fondsprofiler.json`.
+  Køres i hånden, fx en gang om måneden, og når listen ændres - ikke i den
+  daglige kørsel. Populære fonde, der ikke står i Skattestyrelsens fil (fx
+  Vanguard), får en side med et "Nej"-svar.
 - **Nyt indkomstår (typisk december):** sker også automatisk. Et nyt faneblad
   (fx "2027") bliver aktuelt år overalt. Indtil nytår viser sitet, at listen for
   det indeværende år stadig gælder (statuslinjen og en note på de fondssider,
