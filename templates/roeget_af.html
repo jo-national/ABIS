@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% set menu = "aendringer" %}
+{% block title %}Er min fond røget af Skats positivliste for {{ aktuelt_aar }}? {{ fjernede|length|fonde_tal }} er udgået{% endblock %}
+{% block description %}{{ fjernede|length|fonde_tal }}, der stod på Skats positivliste for {{ forrige_aar }}, står ikke på listen for {{ aktuelt_aar }}. Søg på navn eller ISIN og se, hvad Skattestyrelsen skriver om listens gyldighed og aktiesparekontoen.{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ base_url }}/roeget-af-listen.html">{% endblock %}
+{% block og_sti %}/roeget-af-listen.html{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Forside", "item": "{{ base_url }}/"},
+  {"@type": "ListItem", "position": 2, "name": "Ændringer", "item": "{{ base_url }}/aendringer.html"},
+  {"@type": "ListItem", "position": 3, "name": "Røget af listen for {{ aktuelt_aar }}", "item": "{{ base_url }}/roeget-af-listen.html"}
+ ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="brødkrumme"><a href="{{ base_path }}/">Forside</a> › <a href="{{ base_path }}/aendringer.html">Ændringer</a> › Røget af listen</nav>
+
+<article>
+ <h1>Er din fond røget af Skats positivliste for {{ aktuelt_aar }}?</h1>
+
+ <div class="svar svar-historisk">
+ <p class="svar-kort svar-tal">{{ fjernede|length|fonde_tal }}</p>
+ <p><strong>{{ fjernede|length|fonde_tal }}</strong> stod på Skats positivliste for indkomståret {{ forrige_aar }},
+ men står ikke på listen for indkomståret <strong>{{ aktuelt_aar }}</strong> ({{ listeversion }}).
+ Find din fond i listen nedenfor - på navn, ISIN-kode eller udbyder.</p>
+ {% if overgang_aar == forrige_aar %}
+ <p><strong>Listen for {{ forrige_aar }} gælder stadig resten af {{ forrige_aar }}.</strong>
+ Fondene her står altså på positivlisten for indkomståret {{ forrige_aar }}. Ændringen gælder fra
+ indkomståret {{ aktuelt_aar }}.</p>
+ {% endif %}
+ </div>
+
+ <nav class="paa-siden" aria-label="På denne side">
+ <a href="#fonde">Find din fond ({{ fjernede|length|tusind }})</a>
+ <a href="#hvad-betyder-det">Hvad betyder det?</a>
+ </nav>
+
+ <p class="note">Står din fond ikke på listen, er den ikke faldet af listen fra {{ forrige_aar }} til {{ aktuelt_aar }}.
+ <a href="{{ base_path }}/">Søg på fondens navn eller ISIN-kode</a> for at se dens status. Danske udbyttebetalende
+ investeringsforeninger skal slet ikke stå på listen, så dem finder du ikke her.
+ <a href="{{ base_path }}/metode.html#daekker-ikke">Læs mere</a>.</p>
+
+ <section class="forklaring prosa" id="hvad-betyder-det">
+ <h2>Hvad betyder det, at min fond er røget af?</h2>
+ <p>Skattestyrelsen skriver, at listen for {{ aktuelt_aar }} gælder for hele indkomståret {{ aktuelt_aar }}.
+ Status følger altså indkomståret: en fond, der står på listen for {{ forrige_aar }}, men ikke for
+ {{ aktuelt_aar }}, mister sin plads på listen fra {{ aktuelt_aar }} og ikke før.</p>
+ <p>Et investeringsselskab skal selv melde sig til listen, senest 1. november året før det år, meldingen
+ skal gælde fra. Opfylder selskabet ikke længere betingelserne, eller ophører det, skal det melde sig af,
+ og en afmelding gælder fra næste kalenderår. Fraværet kan altså skyldes, at fonden ikke længere er
+ aktiebaseret, men også at den er lukket, fusioneret eller omdannet. Listen siger ikke hvorfor.</p>
+
+ <h3>På et almindeligt aktiedepot</h3>
+ <p>Er fonden fortsat et investeringsselskab uden at stå på positivlisten, beskattes afkastet som
+ kapitalindkomst i stedet for aktieindkomst. Hvad det betyder for netop dig, afhænger af din øvrige
+ indkomst. <a href="{{ base_path }}/metode.html#indkomsttyper">Læs om aktie- og kapitalindkomst</a>.</p>
+
+ <h3>På en aktiesparekonto</h3>
+ <p>Skattestyrelsen skriver i sin vejledning til pengeinstitutter, at papirer, der skifter klassifikation
+ til investeringsselskab, skal udloddes fra aktiesparekontoen senest 20. februar året efter, og at et
+ klassifikationsskift altid sker pr. årsskiftet (aktiesparekontolovens § 6, stk. 2, nr. 1).</p>
+ <p><strong>Ikke verificeret:</strong> Vejledningen nævner ikke positivlisten direkte i den sammenhæng.
+ Vi har derfor ikke kunnet bekræfte i Skattestyrelsens egne tekster, præcis hvordan reglen gælder for en fond,
+ der falder af listen, eller hvordan en udlodning beskattes. Har du en af fondene på din
+ aktiesparekonto, så spørg din bank, der fører kontoen.</p>
+
+ <h3>I en pensionsordning</h3>
+ <p>I en pensionsordning gør positivlisten ingen forskel.</p>
+
+ <p>Hjemmesiden er ren oplysning og ikke skatterådgivning. Er du i tvivl, så spørg Skattestyrelsen
+ eller en rådgiver, før du handler.</p>
+ </section>
+
+ <section class="udbyder-fonde" id="fonde">
+ <h2>Fonde, der er røget af positivlisten for {{ aktuelt_aar }}</h2>
+ <p>Årstallene viser, hvilke indkomstår fonden har været registreret i, blandt de år hjemmesiden har data for
+ ({{ alle_aar|first }}-{{ alle_aar|last }}). Klik på en fond for at se dens side.</p>
+ <script src="{{ base_path }}/static/listefilter.js" defer></script>
+ <ul class="fondsliste" data-filtrerbar>
+ {% for fid, e, navn, aar_tekst in fjernede %}
+  <li data-udbyder="{{ navn|udbyder }}">
+    <a href="{{ base_path }}/fond/{{ fid }}/">{{ navn }}</a>
+    <span class="fondsliste-meta">
+      {% if e.type == "isin" %}<span class="isin">{{ fid }}</span>{% elif e.cvr %}<span class="isin">CVR {{ e.cvr }}</span>{% endif %}
+      <span class="isin">{{ aar_tekst }}</span>
+    </span>
+  </li>
+ {% endfor %}
+ </ul>
+ </section>
+
+ <p class="kilde">Kilder: <a href="{{ kilde.side }}" rel="noopener">Skattestyrelsens liste over aktiebaserede
+ investeringsselskaber</a> (gyldighed pr. indkomstår),
+ <a href="https://skat.dk/en-us/businesses/companies-and-foundations/companies-and-foundations/investment-units/share-based-investment-companies" rel="noopener">Skattestyrelsen om til- og afmelding som aktiebaseret investeringsselskab</a> og
+ <a href="https://skat.dk/erhverv/ekapital/vaerdipapirer/indberetning-af-aktiesparekonto" rel="noopener">Skattestyrelsens vejledning om indberetning af aktiesparekonto</a>.
+ Listen er beregnet ud fra filen <a href="{{ base_path }}/kilde/{{ kilde.filnavn }}">{{ kilde.filnavn }}</a>.</p>
+</article>
+{% endblock %}
