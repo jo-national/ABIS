@@ -1,7 +1,7 @@
 {#
   Spørgsmål og svar på forsiden.
 
-  Hver påstand er tjekket mod skat.dk (december 2026). Ret ikke i en påstand
+  Hver påstand er tjekket mod skat.dk og retsinformation.dk (december 2026). Ret ikke i en påstand
   uden at tjekke kilden igen - og opdatér kildelinket, hvis siden flytter.
   Teksten genbruges i JSON-LD (FAQPage) nederst, så det synlige svar og det,
   søgemaskinerne læser, altid er det samme.
@@ -10,6 +10,9 @@
 {% set skat_abis = "https://skat.dk/erhverv/selskaber-fonde-og-foreninger/selskaber-og-fonde/investeringsenheder/aktiebaserede-investeringsselskaber-abis" %}
 {% set skat_rubrikker = "https://skat.dk/borger/aktier-og-andre-vaerdipapirer/skat-af-investeringsbeviser-udstedt-af-investeringsforeninger-og-investeringsselskaber" %}
 {% set skat_ask = "https://skat.dk/borger/aktier-og-andre-vaerdipapirer/aktiesparekonto" %}
+{% set lov_abl = "https://www.retsinformation.dk/eli/lta/2021/172" %}
+{% set lov_bek = "https://www.retsinformation.dk/eli/lta/2022/1173" %}
+{% set lov_ask = "https://www.retsinformation.dk/eli/lta/2025/281" %}
 {% set skat_imb = "https://skat.dk/erhverv/selskaber-fonde-og-foreninger/selskaber-og-fonde/investeringsenheder/investeringsinstitutter-med-minimumsbeskatning" %}
 
 {% set faq = [
@@ -17,37 +20,38 @@
     "id": "hvornaar-opdateres",
     "spm": "Hvornår opdateres positivlisten?",
     "svar": [
-      "Positivlisten gælder for ét indkomstår ad gangen. Et investeringsselskab, der vil på listen, skal give Skattestyrelsen besked senest den 1. november året før det år, statussen skal gælde fra.",
-      "Listen for 2027 kom på skat.dk i december 2026, og ifølge Skattestyrelsen gælder den for hele indkomståret 2027.",
-      "Skattestyrelsen udsender også nye versioner i løbet af året. I 2026 kom der fx versioner i juni, august, september og november. Nyoprettede fonde kan nemlig få status allerede i det år, de bliver oprettet, hvis de giver besked senest to måneder efter oprettelsen. Vi har ikke fundet en fast udgivelsesplan på skat.dk.",
+      "Skattestyrelsen skal offentliggøre listen inden udgangen af hvert kalenderår. Et investeringsselskab, der vil på listen, skal give Skattestyrelsen besked senest den 1. november året før det år, statussen skal gælde fra.",
+      "Listen bliver også opdateret i løbet af året, løbende og mindst ved udgangen af hvert kvartal. Det gælder nyoprettede fonde, der melder sig senest to måneder efter oprettelsen, og nye andelsklasser i fonde, der allerede står på listen.",
+      "Ifølge Skattestyrelsen gælder listen for 2027 for hele indkomståret 2027.",
       "Denne hjemmeside tjekker skat.dk hver dag og opdaterer sig selv, når der kommer en ny version. <a href=\"" ~ base_path ~ "/aendringer.html\">Se, hvad der er ændret</a>."
     ],
-    "kilder": [("Skattestyrelsen: Liste over aktiebaserede investeringsselskaber", skat_liste),
-               ("Skattestyrelsen: Aktiebaserede investeringsselskaber (ABIS)", skat_abis)]
+    "kilder": [("Bekendtgørelse nr. 1173 af 10. august 2022, § 1 og § 5", lov_bek),
+               ("Skattestyrelsen: Liste over aktiebaserede investeringsselskaber", skat_liste)]
   },
   {
     "id": "falder-af",
     "spm": "Hvad sker der, hvis min fond falder af positivlisten?",
     "svar": [
       "Så gælder de samme regler som for andre investeringsselskaber uden for listen: gevinst og tab beskattes som kapitalindkomst i stedet for aktieindkomst. Beskatningen sker stadig efter lagerprincippet, altså hvert år, også selv om du ikke sælger.",
-      "En fond, der ikke står på listen, kan ikke købes på en aktiesparekonto.",
-      "En fond kan forsvinde fra listen, hvis selskabet selv afmelder sig. Det kan ske med virkning fra det næste kalenderår. Den kan også forsvinde, hvis selskabet ikke senest den 1. juli sender Skattestyrelsen de årlige oplysninger om, hvordan formuen er placeret. Så anses selskabet for at være skiftet til obligationsbaseret.",
-      "Hvad der sker med en fond, du allerede har på din aktiesparekonto, har vi ikke kunnet bekræfte i en primærkilde. Spørg dit pengeinstitut eller Skattestyrelsen.",
+      "En fond, der ikke længere opfylder betingelserne, bliver slettet fra listen for det følgende kalenderår. Selskabet kan også selv melde fra. Sender selskabet ikke senest den 1. juli Skattestyrelsen de årlige oplysninger om, hvordan formuen var placeret året før, anses det for at være skiftet til obligationsbaseret.",
+      "En fond, der ikke står på listen, kan ikke købes på en aktiesparekonto. Har du allerede fonden på din aktiesparekonto, og må den ikke længere være der, anses den for udloddet fra kontoen den 20. februar året efter statusskiftet, medmindre du har solgt den inden. Spørg dit pengeinstitut, hvad det betyder for dig i praksis.",
       "På hver fondsside kan du se fondens status år for år."
     ],
-    "kilder": [("Skattestyrelsen: Aktiebaserede investeringsselskaber (ABIS)", skat_abis),
-               ("Skattestyrelsen: Skat af investeringsbeviser", skat_rubrikker),
-               ("Skattestyrelsen: Aktiesparekonto", skat_ask)]
+    "kilder": [("Aktieavancebeskatningsloven § 19 B", lov_abl),
+               ("Bekendtgørelse nr. 1173, § 5, stk. 6", lov_bek),
+               ("Aktiesparekontoloven § 5 og § 6", lov_ask),
+               ("Skattestyrelsen: Skat af investeringsbeviser", skat_rubrikker)]
   },
   {
     "id": "komme-paa-igen",
     "spm": "Kan en fond komme på listen igen?",
     "svar": [
       "Ja. I Skattestyrelsens filer er der fonde, som har været væk fra listen i et eller flere år og siden er kommet på igen.",
-      "Et investeringsselskab får status som aktiebaseret ved at give Skattestyrelsen besked senest den 1. november året før det år, statussen skal gælde fra. Vejledningen på skat.dk beskriver ikke særlige regler for selskaber, der har stået på listen før.",
+      "Et investeringsselskab får status som aktiebaseret ved at give Skattestyrelsen besked senest den 1. november året før det år, statussen skal gælde fra. Hverken § 19 B eller vejledningen på skat.dk beskriver særlige regler for selskaber, der har stået på listen før.",
       "Når en fond vender tilbage, markerer vi den som <span class=\"status-nej\">genoptaget</span> på <a href=\"" ~ base_path ~ "/aendringer.html\">siden med ændringer</a>."
     ],
-    "kilder": [("Skattestyrelsen: Aktiebaserede investeringsselskaber (ABIS)", skat_abis)]
+    "kilder": [("Aktieavancebeskatningsloven § 19 B, stk. 4", lov_abl),
+               ("Skattestyrelsen: Aktiebaserede investeringsselskaber (ABIS)", skat_abis)]
   },
   {
     "id": "danske-fonde",
@@ -59,7 +63,7 @@
     ],
     "kilder": [("Skattestyrelsen: Investeringsinstitutter med minimumsbeskatning", skat_imb),
                ("Skattestyrelsen: Skat af investeringsbeviser", skat_rubrikker),
-               ("Skattestyrelsen: Aktiesparekonto", skat_ask)]
+               ("Aktiesparekontoloven § 5", lov_ask)]
   }
 ] %}
 
@@ -77,7 +81,7 @@
   </div>
  </details>
  {% endfor %}
- <p class="kontekst-forbehold">Svarene gengiver Skattestyrelsens vejledning på skat.dk, tjekket i december 2026. De er ikke rådgivning om din konkrete situation.</p>
+ <p class="kontekst-forbehold">Svarene gengiver lovgivningen og Skattestyrelsens vejledning, tjekket i december 2026. Bemærk, at en fonds plads på listen ifølge bekendtgørelsen ikke er en afgørelse om fondens skattemæssige status. Svarene er ikke rådgivning om din konkrete situation.</p>
 </section>
 
 <script type="application/ld+json">
