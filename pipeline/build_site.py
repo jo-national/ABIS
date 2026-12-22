@@ -173,6 +173,19 @@ def historik_tekst(aar: list[int], aktuelt_aar: int, alle_aar: list[int], subjek
     return tekst + "."
 
 
+def aar_tekst(aar: list[int]) -> str:
+    """[2022, 2023, 2024] -> "2022-2024"; huller vises: [2020, 2022, 2023] -> "2020, 2022-2023"."""
+    dele, aar = [], sorted(aar)
+    i = 0
+    while i < len(aar):
+        j = i
+        while j + 1 < len(aar) and aar[j + 1] == aar[j] + 1:
+            j += 1
+        dele.append(str(aar[i]) if i == j else f"{aar[i]}-{aar[j]}")
+        i = j + 1
+    return ", ".join(dele)
+
+
 def main() -> None:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     fonde: dict = data["fonde"]
@@ -560,6 +573,16 @@ def main() -> None:
         encoding="utf-8",
     )
     urls.append(("/aendringer.html", "0.7"))
+
+    # "Er min fond røget af listen?": samme udgåede fonde som på Ændringer,
+    # med årene fonden har været registreret i.
+    (SITE / "roeget-af-listen.html").write_text(
+        env.get_template("roeget_af.html").render(
+            fjernede=[(fid, e, navn, aar_tekst(e["aar"])) for fid, e, navn in fjernede],
+            forrige_aar=forrige_aar, **ctx),
+        encoding="utf-8",
+    )
+    urls.append(("/roeget-af-listen.html", "0.7"))
 
     # Søgeindeks: [id, primærnavn, på-listen-nu, [øvrige navne]]
     indeks = [
