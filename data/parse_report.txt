@@ -1,4 +1,4 @@
-Parse-rapport — genereret 2026-12-21T12:20:33+00:00
+Parse-rapport — genereret 2026-12-22T10:18:07+00:00
 Kildefil: kopi-af-abis-liste-22-27.xlsx (SHA-256 2902f261ff369939…)
 Hentet fra: https://skat.dk/media/xyjpsppz/kopi-af-abis-liste-22-27.xlsx
 
@@ -32,7 +32,7 @@ Kontroller:
   ISIN-løse fonde uden både CVR og navn (udeladt): 0
   Advarsler (rækker sprunget over):
     - Ark '2024': ulæselig ISIN-værdi 'LU26632025,202667'
-  Fonde registreret under flere navne: 1053
+  Fonde registreret under flere navne: 1032
     DK0061272077: ['Investeringsforeningen IA Invest Falcon Globale Small Cap Aktier', 'Investeringsforeningen PortfolioManager ANNOX Kvant Globale Aktier KL', 'Investeringsforeningen IA Invest Annox Kvant Globale Aktier KL', 'Investeringsforeningen PortfolioManager ANNOX Kvant Globale Aktier KL - ANNOX Quant Global Equity ESG KL', 'Investeringsforeningen Investin, ANNOX Quant Global Equity ESG KL']
     DK0061152840: ['Investeringsforeningen IA Invest Falcon Globale Aktier', 'Investeringsforeningen Falcon Invest t Falcon Brighter Future', 'Investeringsforeningen IA Invest Falcon Brighter Future', 'Afdeling Falcon Brighter Future', 'Investeringsforeningen Falcon Invest Falcon Brighter Future']
     DK0010273796: ['AKL SEB Balance Vækst P', 'INVESTERINGSFORENINGEN SEBINVEST AKL Balance Vækst P']
