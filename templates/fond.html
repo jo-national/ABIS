@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{% if profil %}{{ profil.kortnavn|titelnavn(30) }} ({{ profil.tickere[0] }}) - {{ fid }}{% elif fond.type == "isin" %}{{ navn|titelnavn(34) }} ({{ fid }}){% elif fond.cvr %}{{ navn|titelnavn(30) }} (CVR {{ fond.cvr }}){% else %}{{ navn|titelnavn(46) }}{% endif %} på Skats positivliste?{% endblock %}
+{% block title %}{% if profil %}{{ profil.kortnavn|titelnavn(30) }} ({{ profil.tickere[0] }}) - {{ fid }}{% elif fond.type == "isin" %}{{ titel_navn }} ({{ fid }}){% elif fond.cvr %}{{ titel_navn }} (CVR {{ fond.cvr }}){% else %}{{ navn|titelnavn(46) }}{% endif %} på Skats positivliste?{% endblock %}
 {% block description %}{% if profil %}{{ "Ja" if paa_listen_nu else "Nej" }}, {{ navn }} ({{ fid }}, ticker {{ profil.tickere[:3]|join(", ") }}) står{% if not paa_listen_nu %} ikke{% endif %} på Skats positivliste for {{ aktuelt_aar }}. Løbende omkostninger {{ profil.ter_da }} om året, {{ profil.udbytte_kort }}. Se hvad det betyder for aktiesparekonto og frit depot.{% else %}{{ "Ja" if paa_listen_nu else "Nej" }}, {{ navn }}{% if fond.type == "isin" %} ({{ fid }}){% elif fond.cvr %} (CVR {{ fond.cvr }}){% endif %} står{% if not paa_listen_nu %} ikke{% endif %} på Skats positivliste for {{ aktuelt_aar }} - Skattestyrelsens liste over aktiebaserede investeringsselskaber (ABIS-listen). Se hvad det betyder for aktiesparekonto, børnedepot og frit depot.{% endif %}{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ base_url }}/fond/{{ fid }}/">{% endblock %}
 {% block og_sti %}/fond/{{ fid }}/{% endblock %}
@@ -19,7 +19,7 @@
  "@context": "https://schema.org",
  "@type": "BreadcrumbList",
  "itemListElement": [
-  {"@type": "ListItem", "position": 1, "name": "Forside", "item": "{{ base_url }}/"},
+  {"@type": "ListItem", "position": 1, "name": "Skats positivliste", "item": "{{ base_url }}/"},
   {"@type": "ListItem", "position": 2, "name": "Alle fonde - {{ bogstav|upper }}", "item": "{{ base_url }}/fonde/{{ bogstav }}.html"},
   {"@type": "ListItem", "position": 3, "name": {{ navn|tojson }}, "item": "{{ base_url }}/fond/{{ fid }}/"}
  ]
@@ -28,7 +28,7 @@
 {% endblock %}
 
 {% block content %}
-<nav class="brødkrumme"><a href="{{ base_path }}/">Forside</a> › <a href="{{ base_path }}/fonde/{{ bogstav }}.html">Alle fonde - {{ bogstav|upper }}</a> › {{ fid }}</nav>
+<nav class="brødkrumme"><a href="{{ base_path }}/">Skats positivliste</a> › <a href="{{ base_path }}/fonde/{{ bogstav }}.html">Alle fonde - {{ bogstav|upper }}</a> › {{ fid }}</nav>
 
 <article>
  {% set omtale = navn if navn|length <= 55 else ("Fonden" if fond.type == "isin" else "Selskabet") %}
@@ -39,6 +39,8 @@
  {% elif fond.cvr %}<span>CVR {{ fond.cvr }}</span>{% endif %}
  {% if profil %}<span>Ticker {{ profil.tickere[:4]|join(" · ") }}</span>{% endif %}
  {% if fond.hjemsted %}<span>{{ fond.hjemsted }}</span>{% endif %}
+ {% if udbyder_side %}<span>Udbyder <a href="{{ base_path }}/udbyder/{{ udbyder_side.slug }}/">{{ udbyder_side.navn }}</a></span>{% endif %}
+ {% if fond.aar %}<span>På listen {{ fond.aar|aar_spaend }}</span>{% endif %}
  </p>
 
  {% if paa_listen_nu %}

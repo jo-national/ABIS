@@ -74,6 +74,73 @@ def titelnavn(navn: str, maks: int = 35) -> str:
     return kort + "…"
 
 
+# Ord, der indleder en andelsklasse og ikke et fondsnavn ("... - Class A Acc").
+KLASSE_ORD = ("class", "klasse", "accumulating", "akkumulerende", "distributing", "udloddende", "kl", "ucits", "acc", "dist", "inc", "share", "units", "eur", "usd",
+              "dkk", "gbp", "chf", "sek", "nok")
+_STREG = re.compile(r"\s+[-–]\s+")
+
+
+def titel_kerne(navn: str, udbyder: str = "Andre") -> str:
+    """Fjerner paraplynavnet foran fonden ("Nordea 1 - Indian Equity Fund - BI - USD"
+    -> "Nordea Indian Equity Fund - BI - USD"), så <title> viser den fond, folk leder
+    efter. Udbyderens navn sættes foran, hvis det ellers forsvinder."""
+    dele = _STREG.split(navn)
+    if len(dele) < 2:
+        return navn
+    rest = dele[1:]
+    # Korte forkortelser mellem paraply og fond ("RCGF - RobecoSAM ...") skal også væk.
+    while len(rest) > 1 and len(rest[0]) <= 5 and rest[0].isupper():
+        rest = rest[1:]
+    foerste = rest[0].split()
+    if (len(foerste) < 2 or (len(foerste[0]) <= 2 and len(foerste) < 3)
+            or foerste[0].lower().strip("()") in KLASSE_ORD):
+        return navn  # Første led er selve fonden, resten er andelsklassen.
+    kerne = " - ".join(rest)
+    if udbyder != "Andre" and udbyder.lower() not in kerne.lower():
+        kerne = f"{udbyder} {kerne}"
+    return kerne
+
+
+def unikke_titelnavne(navne: dict[str, str], udbyder, maks: int = 40) -> dict[str, str]:
+    """Kort navn til <title> for hver fond. Mange andelsklasser af samme fond fik før
+    præcis samme titel bortset fra ISIN-koden ("Robeco Capital Growth Funds… (LU...)").
+    Klippes navnene ens, beholdes i stedet begyndelsen og den slutning, der skiller
+    netop denne andelsklasse ud ("Royal London Global… M USD Acc")."""
+    kerner = {fid: titel_kerne(n, udbyder(n)) for fid, n in navne.items()}
+    grupper: dict[str, list[str]] = {}
+    for fid, k in kerner.items():
+        grupper.setdefault(titelnavn(k, maks), []).append(fid)
+    ud: dict[str, str] = {}
+    for kort, fids in grupper.items():
+        if len(fids) == 1:
+            ud[fids[0]] = kort
+            continue
+        ordlister = {fid: kerner[fid].split() for fid in fids}
+        for fid in fids:
+            ord_ = ordlister[fid]
+            andre = [o for g, o in ordlister.items() if g != fid]
+            hale = next((" ".join(ord_[-k:]) for k in range(1, len(ord_))
+                         if all(o[-k:] != ord_[-k:] for o in andre)), None)
+            if not hale or len(hale) > 30:
+                ud[fid] = kort
+                continue
+            hoved = titelnavn(kerner[fid], max(12, maks - len(hale) - 2)).rstrip("…")
+            ud[fid] = f"{hoved}… {hale}"
+    return ud
+
+
+def aar_spaend(aar: list[int]) -> str:
+    """[2020, 2021, 2024, 2025, 2026] -> "2020-2021, 2024-2026"."""
+    dele, start = [], None
+    for i, a in enumerate(sorted(aar)):
+        if start is None:
+            start = a
+        if i + 1 == len(aar) or sorted(aar)[i + 1] != a + 1:
+            dele.append(str(a) if a == start else f"{start}-{a}")
+            start = None
+    return ", ".join(dele)
+
+
 def fonde_tal(n: int) -> str:
     """1 -> "1 fond", 138 -> "138 fonde", 1441 -> "1.441 fonde"."""
     return f"{n:,}".replace(",", ".") + (" fond" if n == 1 else " fonde")
@@ -303,6 +370,7 @@ def main() -> None:
 
     env.filters["udbyder"] = udbyder
     env.filters["fonde_tal"] = fonde_tal
+    env.filters["aar_spaend"] = aar_spaend
     # "2026-11-04" -> "4. november 2026"
     env.filters["dansk_dato"] = lambda iso: dansk_dato(datetime.fromisoformat(iso).replace(tzinfo=DK))
 
@@ -494,6 +562,9 @@ def main() -> None:
         return overskrift, [(f, fonde[f], navn_af[f]) for f in valgte]
 
     tpl_fond = env.get_template("fond.html")
+    titelnavne = unikke_titelnavne(
+        {fid: navn_af[fid] for fid, e in fonde.items() if e["type"] == "isin" or e.get("cvr")},
+        udbyder, maks=36)
     buckets: dict[str, list] = {}
     for fid, e in fonde.items():
         navn = navn_af[fid]
@@ -507,6 +578,7 @@ def main() -> None:
                                                     "Fonden" if e["type"] == "isin" else "Selskabet"),
                             relaterede_overskrift=rel_overskrift, relaterede=rel,
                             udbyder_side=udbyder_af.get(udbyder(navn)),
+                            titel_navn=titelnavne.get(fid, titelnavn(navn, 46)),
                             profil=profiler.get(fid), **ctx),
             encoding="utf-8",
         )
