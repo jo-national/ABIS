@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set menu = "fonde" %}
-{% block title %}Udbydere på Skats positivliste {{ aktuelt_aar }}: iShares, Xtrackers, Amundi m.fl.{% endblock %}
+{% block title %}Fondsudbydere på positivlisten {{ aktuelt_aar }}: iShares, Xtrackers, Amundi m.fl.{% endblock %}
 {% block description %}Se hvor mange fonde hver udbyder har på Skats positivliste (ABIS-listen) for {{ aktuelt_aar }} - iShares, Xtrackers, Amundi, Nordea, Danske Invest og {{ udbydere|length - 5 }} andre. Og hvilke udbydere der slet ikke står på listen.{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ base_url }}/udbydere.html">{% endblock %}
 {% block og_sti %}/udbydere.html{% endblock %}
