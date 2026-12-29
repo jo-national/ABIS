@@ -8,6 +8,8 @@ BASE_PATH = "" og BASE_URL til domænet.
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import os
 import re
@@ -251,6 +253,95 @@ def aar_tekst(aar: list[int]) -> str:
         dele.append(str(aar[i]) if i == j else f"{aar[i]}-{aar[j]}")
         i = j + 1
     return ", ".join(dele)
+
+
+# Ord i fondsnavnet, der bruges til at tælle typer på Ændringer-siden.
+# Skattestyrelsens fil har ingen type-kolonne, så det er en optælling på navnet.
+ETF_ORD = re.compile(r"\bETFs?\b", re.I)
+EJENDOM_ORD = re.compile(r"real estate|propert|\breits?\b|ejendom", re.I)
+
+
+def hjemland(hjemsted: str | None) -> str:
+    """'Luxenbourg (LU)' -> 'Luxembourg'. Landekoden i parentes er pålidelig,
+    landenavnet i filen er ikke altid stavet ens."""
+    m = re.search(r"\(([A-Z]{2})\)", hjemsted or "")
+    koder = {"IE": "Irland", "LU": "Luxembourg", "SE": "Sverige", "DE": "Tyskland",
+             "FR": "Frankrig", "DK": "Danmark", "NL": "Holland", "FI": "Finland",
+             "NO": "Norge", "CH": "Schweiz", "GB": "Storbritannien", "AT": "Østrig",
+             "BE": "Belgien", "ES": "Spanien", "IT": "Italien", "LI": "Liechtenstein"}
+    if m:
+        return koder.get(m.group(1), m.group(1))
+    return "Ikke oplyst"
+
+
+def aendringstal(nye, fjernede, fonde, data, aktuelt_aar, udbyder) -> dict:
+    """Optælling til Ændringer-siden: hvem kom til, hvem røg af, og hvordan
+    listen har udviklet sig år for år. Alt tælles på Skattestyrelsens fil."""
+    from collections import Counter
+    forrige = aktuelt_aar - 1
+    navn = lambda e, fid: e["navne"][0] if e["navne"] else fid
+    u_nye = Counter(udbyder(n) for _, _, n in nye)
+    u_fj = Counter(udbyder(n) for _, _, n in fjernede)
+    labels = [l for l in set(u_nye) | set(u_fj) if l != "Andre"]
+    labels.sort(key=lambda l: (-(u_nye[l] + u_fj[l]), l.lower()))
+    pr_udbyder = [{"navn": l, "nye": u_nye[l], "udgaaet": u_fj[l],
+                   "netto": u_nye[l] - u_fj[l]} for l in labels]
+    andre = {"nye": u_nye["Andre"], "udgaaet": u_fj["Andre"],
+             "netto": u_nye["Andre"] - u_fj["Andre"]}
+
+    l_nye = Counter(hjemland(e.get("hjemsted")) for _, e, _ in nye)
+    l_fj = Counter(hjemland(e.get("hjemsted")) for _, e, _ in fjernede)
+    lande = sorted(set(l_nye) | set(l_fj), key=lambda l: (-(l_nye[l] + l_fj[l]), l))
+    pr_land = [{"navn": l, "nye": l_nye[l], "udgaaet": l_fj[l]} for l in lande]
+
+    def paa_listen(aar, regex=None):
+        return sum(1 for fid, e in fonde.items() if aar in e["aar"]
+                   and (regex is None or regex.search(navn(e, fid))))
+
+    typer = []
+    for etiket, rx in (("ETF i navnet", ETF_ORD),
+                       ("Ejendomme i navnet", EJENDOM_ORD)):
+        typer.append({"navn": etiket,
+                      "nye": sum(1 for _, _, n in nye if rx.search(n)),
+                      "udgaaet": sum(1 for _, _, n in fjernede if rx.search(n)),
+                      "foer": paa_listen(forrige, rx), "nu": paa_listen(aktuelt_aar, rx)})
+
+    # År for år. Kun år, hvor både året og året før har eget faneblad i den
+    # aktuelle fil: ældre år findes kun i årskolonnen, og fonde, der allerede
+    # var udgået dengang, står ikke nødvendigvis i filen.
+    aeldste = data.get("aeldste_faneblad") or min(data["alle_aar"])
+    historik = []
+    for aar in range(aktuelt_aar, aeldste, -1):
+        kom = sum(1 for e in fonde.values() if aar in e["aar"] and aar - 1 not in e["aar"])
+        roeg = sum(1 for e in fonde.values() if aar - 1 in e["aar"] and aar not in e["aar"])
+        historik.append({"aar": aar, "antal": data["antal_pr_aar"].get(str(aar), 0),
+                         "nye": kom, "udgaaet": roeg, "netto": kom - roeg})
+
+    foer = data["antal_pr_aar"].get(str(forrige), 0)
+    nu = data["antal_pr_aar"].get(str(aktuelt_aar), 0)
+    return {
+        "nye": len(nye), "udgaaet": len(fjernede),
+        "genoptaget": sum(1 for _, e, _ in nye if e.get("tidligere_aar")),
+        "foer": foer, "nu": nu, "netto": nu - foer,
+        "pct": round((nu - foer) / foer * 100, 1) if foer else None,
+        "pr_udbyder": pr_udbyder, "andre": andre, "pr_land": pr_land,
+        "typer": typer, "historik": historik,
+    }
+
+
+def aendrings_csv(nye, fjernede, udbyder) -> str:
+    """Semikolon og BOM, så filen åbner rigtigt i dansk Excel."""
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    w.writerow(["status", "isin_eller_cvr", "navn", "udbyder_ud_fra_navn",
+                "hjemland", "registrerede_indkomstaar"])
+    for status, liste in (("ny", nye), ("udgaaet", fjernede)):
+        for fid, e, navn in liste:
+            st = "genoptaget" if status == "ny" and e.get("tidligere_aar") else status
+            w.writerow([st, fid if e["type"] == "isin" else (e.get("cvr") or fid), navn,
+                        "Ikke genkendt" if udbyder(navn) == "Andre" else udbyder(navn),
+                hjemland(e.get("hjemsted")), aar_tekst(e["aar"])])
+    return buf.getvalue()
 
 
 def main() -> None:
@@ -638,9 +729,15 @@ def main() -> None:
             fjernede.append((fid, e, navn))
     nye.sort(key=lambda t: t[2].lower())
     fjernede.sort(key=lambda t: t[2].lower())
+    tal = aendringstal(nye, fjernede, fonde, data, aktuelt_aar, udbyder)
+    # Tallene som fil, så andre kan bruge og henvise til dem.
+    csv_navn = f"aendringer-{aktuelt_aar}.csv"
+    (SITE / csv_navn).write_text(
+        aendrings_csv(nye, fjernede, udbyder), encoding="utf-8-sig")
     (SITE / "aendringer.html").write_text(
         env.get_template("aendringer.html").render(
-            nye=nye, fjernede=fjernede, forrige_aar=forrige_aar, **ctx
+            nye=nye, fjernede=fjernede, forrige_aar=forrige_aar, tal=tal,
+            csv_navn=csv_navn, **ctx
         ),
         encoding="utf-8",
     )
