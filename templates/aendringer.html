@@ -1,17 +1,144 @@
 {% extends "base.html" %}
 {% set menu = "aendringer" %}
-{% block title %}Ændringer på positivlisten {{ aktuelt_aar }} - nye og udgåede fonde{% endblock %}
-{% block description %}Se hvilke fonde der er nye på Skats positivliste for {{ aktuelt_aar }}, og hvilke der er udgået siden {{ forrige_aar }}. Baseret på Skattestyrelsens officielle ABIS-liste.{% endblock %}
+{% block title %}Ændringer på positivlisten {{ aktuelt_aar }}: {{ tal.nye|tusind }} nye og {{ tal.udgaaet|tusind }} udgåede fonde{% endblock %}
+{% block description %}Skats positivliste for {{ aktuelt_aar }} har {{ tal.nu|fonde_tal }}, {{ tal.netto|abs|tusind }} {{ "flere" if tal.netto >= 0 else "færre" }} end for {{ forrige_aar }}. Se de {{ tal.nye|tusind }} nye og {{ tal.udgaaet|tusind }} udgåede fonde fordelt på udbyder, land og type.{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ base_url }}/aendringer.html">{% endblock %}
 {% block og_sti %}/aendringer.html{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "Ændringer på Skats positivliste fra {{ forrige_aar }} til {{ aktuelt_aar }}",
+ "description": "Fonde, der er kommet på og røget af Skattestyrelsens liste over aktiebaserede investeringsselskaber (ABIS-listen) fra indkomståret {{ forrige_aar }} til {{ aktuelt_aar }}, med udbyder, hjemland og registrerede indkomstår.",
+ "url": "{{ base_url }}/aendringer.html",
+ "inLanguage": "da",
+ "temporalCoverage": "{{ forrige_aar }}/{{ aktuelt_aar }}",
+ "isBasedOn": "{{ kilde.fil_url or kilde.side }}",
+ "creator": {"@type": "Organization", "name": "påpositivlisten.dk", "url": "{{ base_url }}/"},
+ "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "{{ base_url }}/{{ csv_navn }}"}]
+}
+</script>
+{% endblock %}
 {% block content %}
 <h1>Ændringer på positivlisten {{ aktuelt_aar }}</h1>
 <script src="{{ base_path }}/static/listefilter.js" defer></script>
 
-<p>Her kan du se, hvad der har ændret sig på positivlisten fra {{ forrige_aar }} til {{ aktuelt_aar }}:
-{{ nye|length|tusind }} {{ "fond er" if nye|length == 1 else "fonde er" }} kommet til, og {{ fjernede|length|tusind }} {{ "fond er" if fjernede|length == 1 else "fonde er" }} ikke længere registreret.
-Opgørelsen bygger udelukkende på Skattestyrelsens egne registreringer pr. indkomstår.
-Brug felterne over listen til at filtrere på navn, ISIN eller udbyder.</p>
+<div class="svar">
+<p class="svar-kort svar-tal">{{ "+" if tal.netto >= 0 else "−" }}{{ tal.netto|abs|tusind }} fonde</p>
+<p>Skats positivliste for indkomståret <strong>{{ aktuelt_aar }}</strong> har <strong>{{ tal.nu|fonde_tal }}</strong>
+mod {{ tal.foer|tusind }} for {{ forrige_aar }}{% if tal.pct is not none %} ({{ "+" if tal.pct >= 0 else "" }}{{ tal.pct|string|replace(".", ",") }} %){% endif %}.
+<strong>{{ tal.nye|fonde_tal }}</strong> er kommet til, og <strong>{{ tal.udgaaet|fonde_tal }}</strong> er røget af.
+Tallene er talt op i Skattestyrelsens fil ({{ listeversion }}).</p>
+</div>
+
+<nav class="paa-siden" aria-label="På denne side">
+<a href="#kort-fortalt">Kort fortalt</a>
+<a href="#udbydere">Udbydere</a>
+<a href="#lande">Lande</a>
+<a href="#typer">ETF'er og ejendomme</a>
+<a href="#aar-for-aar">År for år</a>
+<a href="#nye">Nye fonde ({{ tal.nye|tusind }})</a>
+<a href="#udgaaede">Udgåede fonde ({{ tal.udgaaet|tusind }})</a>
+</nav>
+
+<section class="forklaring prosa" id="kort-fortalt">
+<h2>Kort fortalt</h2>
+<ul>
+{% set top_nye = tal.pr_udbyder|sort(attribute="nye", reverse=true)|first %}
+{% set top_fj = tal.pr_udbyder|sort(attribute="udgaaet", reverse=true)|first %}
+<li>Listen for {{ aktuelt_aar }} har {{ tal.netto|abs|fonde_tal }} {{ "flere" if tal.netto >= 0 else "færre" }} end listen for {{ forrige_aar }}.</li>
+<li>{{ tal.nye|fonde_tal }} er nye på listen. {{ tal.genoptaget|tusind }} af dem har stået på listen i et tidligere år og er kommet tilbage.</li>
+{% if top_nye and top_nye.nye %}<li>Flest nye fonde kommer fra {{ top_nye.navn }} ({{ top_nye.nye|tusind }}).</li>{% endif %}
+{% if top_fj and top_fj.udgaaet %}<li>Flest udgåede fonde kommer fra {{ top_fj.navn }} ({{ top_fj.udgaaet|tusind }}).</li>{% endif %}
+{% for t in tal.typer %}{% if loop.first %}<li>{{ t.nye|tusind }} af de nye og {{ t.udgaaet|tusind }} af de udgåede fonde har ETF i navnet. Listen for {{ aktuelt_aar }} har {{ t.nu|tusind }} fonde med ETF i navnet mod {{ t.foer|tusind }} for {{ forrige_aar }}.</li>
+{% else %}<li>{{ t.udgaaet|tusind }} af de udgåede fonde har ejendomme i navnet (real estate, property eller REIT). {{ t.nye|tusind }} af de nye har det.</li>{% endif %}{% endfor %}
+</ul>
+<p>Tallene tæller registreringer på listen, ligesom Skattestyrelsen gør. En fond med flere andelsklasser,
+fx en akkumulerende og en udbyttebetalende, tæller derfor flere gange.</p>
+<p>Skattestyrelsen tilføjer nyoprettede fonde løbende i løbet af året, senest ved udgangen af hvert kvartal
+(<a href="https://www.retsinformation.dk/eli/lta/2022/1173" rel="noopener">bekendtgørelse nr. 1173 af 2022, § 5</a>).
+Tallet for nye fonde kan derfor stige i løbet af {{ aktuelt_aar }}. Siden opdaterer sig selv, når der kommer en ny version af listen.</p>
+</section>
+
+<section class="forklaring" id="udbydere">
+<h2>Nye og udgåede fonde pr. udbyder</h2>
+<p class="prosa">Skattestyrelsens fil har ingen kolonne for udbyder. Udbyderen er genkendt ud fra fondens navn,
+og fonde, hvor navnet ikke afslører en kendt udbyder, står under "Ikke genkendt".</p>
+<div class="tabel-rul">
+<table class="aarstabel datatabel">
+<thead><tr><th scope="col">Udbyder</th><th scope="col">Nye</th><th scope="col">Udgået</th><th scope="col">Netto</th></tr></thead>
+<tbody>
+{% for u in tal.pr_udbyder %}
+<tr><td>{{ u.navn }}</td><td>{{ u.nye|tusind }}</td><td>{{ u.udgaaet|tusind }}</td><td>{{ "+" if u.netto > 0 else ("−" if u.netto < 0 else "") }}{{ u.netto|abs|tusind }}</td></tr>
+{% endfor %}
+<tr><td>Ikke genkendt</td><td>{{ tal.andre.nye|tusind }}</td><td>{{ tal.andre.udgaaet|tusind }}</td><td>{{ "+" if tal.andre.netto > 0 else ("−" if tal.andre.netto < 0 else "") }}{{ tal.andre.netto|abs|tusind }}</td></tr>
+</tbody>
+<tfoot><tr><td>I alt</td><td>{{ tal.nye|tusind }}</td><td>{{ tal.udgaaet|tusind }}</td><td>{{ "+" if tal.netto > 0 else ("−" if tal.netto < 0 else "") }}{{ tal.netto|abs|tusind }}</td></tr></tfoot>
+</table>
+</div>
+<p><a href="{{ base_path }}/udbydere.html">Se alle udbydere og deres fonde på listen</a></p>
+</section>
+
+<section class="forklaring" id="lande">
+<h2>Hvor er fondene hjemmehørende?</h2>
+<p class="prosa">Hjemlandet står i Skattestyrelsens fil.</p>
+<div class="tabel-rul">
+<table class="aarstabel datatabel">
+<thead><tr><th scope="col">Land</th><th scope="col">Nye</th><th scope="col">Udgået</th></tr></thead>
+<tbody>
+{% for l in tal.pr_land %}
+<tr><td>{{ l.navn }}</td><td>{{ l.nye|tusind }}</td><td>{{ l.udgaaet|tusind }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="forklaring" id="typer">
+<h2>ETF'er og ejendomsfonde</h2>
+<p class="prosa">Filen siger ikke, om en fond er en ETF, eller hvad den investerer i. Optællingen bygger på ord i
+fondens navn og er derfor et skøn: en ETF uden "ETF" i navnet tælles ikke med. Ejendomme tæller navne med
+real estate, property, REIT eller ejendom. Den sidste kolonne viser, hvor mange fonde med ordet i navnet der står på listen for {{ aktuelt_aar }} i alt.</p>
+<div class="tabel-rul">
+<table class="aarstabel datatabel">
+<thead><tr><th scope="col">Fonde med</th><th scope="col">Nye</th><th scope="col">Udgået</th><th scope="col">I alt {{ aktuelt_aar }}</th></tr></thead>
+<tbody>
+{% for t in tal.typer %}
+<tr><td>{{ t.navn }}</td><td>{{ t.nye|tusind }}</td><td>{{ t.udgaaet|tusind }}</td><td>{{ t.nu|tusind }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="forklaring" id="aar-for-aar">
+<h2>Positivlisten år for år</h2>
+<p class="prosa">Antal fonde registreret pr. indkomstår, og hvor mange der kom til og røg af i forhold til året før.</p>
+<div class="tabel-rul">
+<table class="aarstabel datatabel">
+<thead><tr><th scope="col">År</th><th scope="col">Fonde</th><th scope="col">Nye</th><th scope="col">Udgået</th><th scope="col">Netto</th></tr></thead>
+<tbody>
+{% for h in tal.historik %}
+<tr><td>{{ h.aar }}</td><td>{{ h.antal|tusind }}</td><td>{{ h.nye|tusind }}</td><td>{{ h.udgaaet|tusind }}</td><td>{{ "+" if h.netto > 0 else ("−" if h.netto < 0 else "") }}{{ h.netto|abs|tusind }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="prosa kilde-lille">Tabellen starter i {{ tal.historik|map(attribute="aar")|min }}, fordi den aktuelle fil har faneblade fra {{ aeldste_ark }}.
+For tidligere år står kun årstal i filen, og fonde, der udgik dengang, er ikke nødvendigvis med.
+Tallet for et år er listen, som den ser ud i dag. Fonde, der kom til i løbet af året, er talt med.</p>
+</section>
+
+<section class="forklaring prosa" id="brug-tallene">
+<h2>Brug tallene</h2>
+<p>Du må gerne bruge tallene. Skriv fx: <em>Kilde: påpositivlisten.dk på grundlag af Skattestyrelsens liste over
+aktiebaserede investeringsselskaber, {{ listeversion }}</em>, og link til denne side.</p>
+<p>Hent alle nye og udgåede fonde som regneark: <a href="{{ base_path }}/{{ csv_navn }}" download>{{ csv_navn }}</a>
+(CSV, åbner i Excel). Skattestyrelsens egen fil ligger her: <a href="{{ base_path }}/kilde/{{ kilde.filnavn }}">{{ kilde.filnavn }}</a>.</p>
+</section>
+
+<p class="note">Nedenfor står alle fonde, der er kommet til eller røget af. Brug felterne over listerne til at filtrere på navn, ISIN eller udbyder.</p>
 
 {% if aendring and not aendring.nyt_indkomstaar %}
 <section id="seneste-version">
@@ -55,7 +182,7 @@ ingen fonde er kommet til eller fjernet for {{ aktuelt_aar }}. Den nye version �
 </section>
 {% endif %}
 
-<h2>Nye på positivlisten for {{ aktuelt_aar }}</h2>
+<h2 id="nye">Nye på positivlisten for {{ aktuelt_aar }}</h2>
 <p>Mærket <span class="status-ja">ny</span> betyder, at fonden ikke har været på listen i noget tidligere
 år, vi har data for. Er en fond mærket <span class="status-nej">genoptaget</span>, har den været registreret
 i et endnu tidligere år, faldet af listen og er nu kommet på igen.</p>
@@ -71,7 +198,7 @@ i et endnu tidligere år, faldet af listen og er nu kommet på igen.</p>
 {% endfor %}
 </ul>
 
-<h2>Ikke længere registreret for {{ aktuelt_aar }}</h2>
+<h2 id="udgaaede">Ikke længere registreret for {{ aktuelt_aar }}</h2>
 <p>Fonde, der var registreret for {{ forrige_aar }}, men ikke er det for {{ aktuelt_aar }}.
 Bemærk: fraværet kan skyldes, at selskabet er ophørt, omdannet eller overgået til andre regler -
 det er ikke i sig selv en oplysning om selskabets aktuelle skattestatus. Verificér hos Skattestyrelsen,
