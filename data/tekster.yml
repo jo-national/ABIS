@@ -97,7 +97,7 @@ om_uafhaengighed_tekst1: "Hjemmesiden har ingen annoncer, ingen affiliate-links 
 om_uafhaengighed_tekst2: "Hjemmesiden bruger GoatCounter til at tælle besøg og se, hvilke sider der bruges mest - et cookiefrit værktøj, der ikke gemmer noget på din enhed og ikke kan spore dig på tværs af andre hjemmesider. Der bruges ellers ingen cookies og intet andet sporingsværktøj. Hjemmesiden indsamler ingen personoplysninger, og der er ingen brugerkonti."
 
 om_datagrundlag_overskrift: "Datagrundlag"
-om_datagrundlag_tekst: "Alle data på hjemmesiden kommer udelukkende fra Skattestyrelsens egne offentliggjorte lister på skat.dk. Hjemmesiden tilføjer eller vurderer intet, og der bruges ingen data fra banker eller handelsplatforme."
+om_datagrundlag_tekst: "Om en fond står på positivlisten, bygger udelukkende på Skattestyrelsens egne offentliggjorte lister på skat.dk. Hjemmesiden ændrer eller vurderer ikke listens indhold, og der bruges ingen data fra banker."
 
 om_forbehold_overskrift: "Forbehold"
 om_forbehold_tekst1: "Hjemmesiden er ikke skatterådgivning. Optagelse på positivlisten er ikke en afgørelse fra Skattestyrelsen om et selskabs skattemæssige status."
