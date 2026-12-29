@@ -3,7 +3,7 @@
  <label for="q" class="sr-only">Søg på fondsnavn eller ISIN</label>
  <input id="q" type="search" placeholder="F.eks. iShares Core MSCI World eller IE00B4L5Y983" autocomplete="off"{% if autofokus %} autofocus{% endif %}>
  <ol id="resultater" aria-live="polite"></ol>
- <div id="ikke-fundet" hidden>
+ <div id="ikke-fundet" hidden data-nosnippet>
  <h2>Ikke fundet</h2>
  <p>Fonden står ikke på positivlisten for {{ aktuelt_aar }}.</p>
  <p>Det betyder <em>ikke</em> nødvendigvis, at den ikke er aktiebaseret.</p>

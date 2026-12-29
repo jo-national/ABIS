@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Skats positivliste {{ aktuelt_aar }} og {{ aktuelt_aar - 1 }} (ABIS-listen): er din fond på?{% endblock %}
+{% block title %}Skats positivliste {{ aktuelt_aar }} og {{ aktuelt_aar - 1 }} (ABIS-listen): er din ETF på listen?{% endblock %}
 {% block description %}Søg i Skats positivliste (ABIS-listen) for {{ aktuelt_aar }} og {{ aktuelt_aar - 1 }}: Se om din ETF eller fond er blandt de {{ antal_pr_aar[aktuelt_aar|string]|tusind }} registrerede aktiebaserede investeringsselskaber - og hvad det betyder for din skat og aktiesparekonto.{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ base_url }}/">{% endblock %}
 {% block head %}
