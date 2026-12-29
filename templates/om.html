@@ -22,6 +22,15 @@
 <h2>Data</h2>
 <p>{{ tekster.om_datagrundlag_tekst }}</p>
 
+{% if antal_profiler %}
+<p>Én undtagelse: {{ antal_profiler }} populære fonde har på deres fondsside også ticker, løbende omkostninger,
+indeks, udbyttepolitik og andre nøgletal. De oplysninger kommer fra <a href="https://www.justetf.com/" rel="noopener">justETF</a>,
+ikke fra Skattestyrelsen, og er markeret med kilde og hentedato på fondssiden. De er senest hentet den
+{{ profiler_hentet|dansk_dato }} og opdateres ikke automatisk, så tjek altid fondens faktaark hos udbyderen.
+Tallene fra justETF har ingen betydning for, om fonden står på positivlisten.
+{% if antal_profiler_ikke_i_fil %}{{ antal_profiler_ikke_i_fil }} af fondene står slet ikke i Skattestyrelsens fil; for dem kommer også fondsnavnet fra justETF.{% endif %}</p>
+{% endif %}
+
 <p>Et automatisk job kontrollerer hver dag, om Skattestyrelsens Excel-fil er ændret. Ændres filen, hentes
 og behandles den, og hele hjemmesiden genbygges. Filens navn og kontroldato vises i bunden af hver side,
 og alle historiske filversioner arkiveres uændret.</p>

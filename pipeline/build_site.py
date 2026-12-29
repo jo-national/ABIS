@@ -462,6 +462,10 @@ def main() -> None:
         "antal_pr_aar": data["antal_pr_aar"],
         "antal_fonde": len(fonde),
         "antal_uden_isin": data["antal_uden_isin"],
+        # Til Om-siden: hvor mange fondssider der også viser tal fra justETF.
+        "antal_profiler": len(profiler),
+        "antal_profiler_ikke_i_fil": sum(1 for i in profiler if fonde[i].get("ikke_i_fil")),
+        "profiler_hentet": max((p.get("hentet") or "" for p in profiler.values()), default=""),
         # Til Viden-siden: teksten om Vanguard og amerikanske ETF'er skifter
         # automatisk, hvis de en dag kommer på listen.
         "antal_vanguard": sum(1 for e in fonde.values() if aktuelt_aar in e["aar"]
