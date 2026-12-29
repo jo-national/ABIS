@@ -4,8 +4,9 @@ Domæne: [påpositivlisten.dk](https://www.xn--ppositivlisten-lib.dk/)
 (punycode for det danske æ/ø/å-domæne "påpositivlisten.dk").
 
 Ét formål: hurtigt svar på om et værdipapir står på Skattestyrelsens liste over
-aktiebaserede investeringsselskaber ("positivlisten"/ABIS-listen). Data kommer
-udelukkende fra skat.dk. Sitet er statisk: der er ingen server og ingen
+aktiebaserede investeringsselskaber ("positivlisten"/ABIS-listen). Listedata kommer
+udelukkende fra skat.dk; nøgletal på enkelte fondssider kommer fra justETF
+(pipeline/hent_fondsprofiler.py) og er markeret med kilde. Sitet er statisk: der er ingen server og ingen
 database at vedligeholde - kun filer, der genbygges automatisk, når
 Skattestyrelsen offentliggør en ny liste.
 
