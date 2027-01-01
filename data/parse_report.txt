@@ -1,4 +1,4 @@
-Parse-rapport — genereret 2026-12-31T12:43:18+00:00
+Parse-rapport — genereret 2027-01-01T13:12:02+00:00
 Kildefil: kopi-af-abis-liste-22-27.xlsx (SHA-256 2902f261ff369939…)
 Hentet fra: https://skat.dk/media/xyjpsppz/kopi-af-abis-liste-22-27.xlsx
 
